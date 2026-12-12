@@ -1,0 +1,30 @@
+{
+  "title": "Reed's colouring conjecture up to a sublinear error",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>Let G be a finite simple graph of maximum degree Δ and clique number ω. Put D = Δ + 1 and g = D − ω. We prove that χ(G) ≤ ⌈(D + ω)/2⌉ + 2B(D), where B(x) = 128⌈log₂ x⌉⌈x<sup>3/4</sup>⌉. The error is sublinear in D, uniformly in the order and clique number. For g ≥ 1 one can replace B(D) by B(min{D, 100g}), giving an error of order at most g<sup>3/4</sup> log(2g).</p><p>For each fixed gap the rounded midpoint bound holds for sufficiently large D. Consequently, for each fixed 0 ≤ c &lt; 1/2, the inequality χ(G) ≤ ⌈(1 − c)D + cω⌉ holds for all sufficiently large D with a single threshold for every clique number.</p><p>The proof moves uncoloured vertices along paths in a maximum partial colouring. For a fixed endpoint and suffix of colours, representatives of distinct preceding colours form a clique. Counting these choices backwards bounds the probability of each endpoint. A forest count controls conflicts among simultaneous shifts, allowing the uncoloured vertices to be dispersed across neighbourhoods.</p>",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "graph colouring",
+    "Reed's conjecture",
+    "chromatic number",
+    "clique number",
+    "maximum degree",
+    "probabilistic method",
+    "Lovász local lemma"
+  ]
+}
