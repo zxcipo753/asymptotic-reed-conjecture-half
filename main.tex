@@ -7,12 +7,13 @@
 \definecolor{ink}{HTML}{173D56}
 \definecolor{teal}{HTML}{006A69}
 \definecolor{plum}{HTML}{7C395C}
-\hypersetup{pdftitle={Reed's colouring conjecture up to a sublinear error},
+\hypersetup{pdftitle={Reed's colouring conjecture up to a square-root error: local and list bounds},
  pdfauthor={Peiwei Wu and Qian Peng},
- pdfsubject={Chromatic number, maximum degree and clique number},
+ pdfsubject={Chromatic number, local clique number and list colouring},
  colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\operatorname{ch}}
 \newcommand{\EE}{\mathbb{E}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
@@ -24,7 +25,7 @@
 \widowpenalty=10000
 \clubpenalty=10000
 
-\title{\bfseries Reed's colouring conjecture up to a sublinear error}
+\title{\bfseries Reed's colouring conjecture up to a square-root error: local and list bounds}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 12, 2026}
 
@@ -32,219 +33,418 @@
 \maketitle
 
 \begin{abstract}
-We prove that every finite simple graph of maximum degree $\Delta$ and
-clique number $\omega$ satisfies
+Let $G$ have maximum degree $\Delta$ and clique number $\omega$, and put
+$g=\Delta+1-\omega$. We prove
 \[
- \chi \le \tfrac12(\Delta+1+\omega)
-             +O\bigl((\Delta+1)^{3/4}\log(\Delta+2)\bigr).
+ \chi(G)\le \ceil{\frac{\Delta+1+\omega}{2}}
+                  +O\bigl(\sqrt g\log(2g)\bigr)
+ \qquad(g\ge1).
 \]
-The error is uniform in the order and clique number. For every fixed
-$0\le c<1/2$ we also obtain $\chi\le\ceil{(1-c)(\Delta+1)+c\omega}$
-for all sufficiently large $\Delta$. We move the uncoloured vertices
-of a maximum partial colouring along paths. Counting colours backwards
-from a common endpoint bounds the number of ways these paths can merge.
+The bound is uniform in the order of $G$. Maximizing the half sum of
+the closed neighbourhood size and the clique number at the same vertex
+gives a local bound with error
+$O(\sqrt{\Delta+1}\log^{3/2}(\Delta+2))$.
+We prove both estimates by dispersing the uncoloured vertices of a
+maximum partial list colouring. The key is to count paths of all
+lengths together, reading their colours backwards from a common endpoint.
+For the list chromatic number we obtain the global half sum with error
+$O(\sqrt{\Delta+1}\log(\Delta+2)+\log(2+|V(G)|))$.
+We also give conditions for an order-independent list bound and a
+self-contained proof of exact rounding for each fixed gap at large degree.
 \end{abstract}
 
-\section{The bound and the method}\label{sec:results}
+\section{Reed's bound and its local form}\label{sec:results}
 
-In 1998 Reed~\cite{Reed} conjectured that every finite simple graph
-$G$ satisfies
+Reed~\cite{Reed} conjectured that every nonempty finite simple graph
+satisfies
 \[
- \chi(G)\le \ceil{\frac{\Delta(G)+1+\omega(G)}{2}} .
+ \chi(G)\le \ceil{\frac{\Delta(G)+1+\omega(G)}{2}}.
 \]
-Write $D=\Delta(G)+1$ for the greedy bound, $W=\omega(G)$ for the
-clique number and $g=D-W$. How much of the gap $g$ can one always
-save from the greedy bound? The fraction $1/2$
-is sharp even as $g$ tends to infinity. Replace each vertex of a
-five-cycle by a clique of order $t$, joining consecutive cliques
-completely. Then $D=3t$ and $W=2t$, while each colour covers at most
-two of the $5t$ vertices.
+How much of the gap between the greedy bound and the clique number
+can one always save? Half is best possible even for arbitrarily large
+gaps. Replace each vertex of a five-cycle by a clique of order $t$ and
+join consecutive cliques completely. The greedy bound is $3t$, a largest
+clique has order $2t$, and each colour covers at most two of the $5t$
+vertices. We obtain a saving of half the gap up to a logarithmic factor
+times its square root.
 
-Reed proved that one can save $\lfloor cg\rfloor$ for some absolute
-$c>0$. His large-clique theorem gives the conjectured bound for large
-$\Delta$ when $\omega\ge (1-1/70{,}000{,}000)\Delta$. For fractional
-colouring, Molloy and Reed~\cite{MR} proved the bound $(D+W)/2$
-without rounding.
-
-For ordinary colouring at large maximum degree, the short proof of
-King and Reed~\cite{KR}, using King's stable set theorem~\cite{King},
-gives $c=1/130{,}000$. Bonamy, Perrett and Postle~\cite{BPP} obtained
-$1/26$. Delcourt and Postle~\cite{DP} announced $1/13$ for list
-colouring. Using their neighbourhood estimate, Hurley, de Joannis de
-Verclos and Kang~\cite[Theorem~1.10 and Remark~3.1]{HJK} obtained
-$0.119$ and gave $0.113$ independently of that estimate. A recent
-preprint of Uyar~\cite{Uyar} gives $41/250=0.164$.
-
-We prove that the saving is at least $g/2-o(g)$ as $g$ grows,
-uniformly in the order and maximum degree. The coefficient arises from
-a count of paths. In a maximum partial $k$-colouring, an uncoloured
-vertex can move in at least $2k-D+1$ ways. Reading the colours backwards
-will give at most $W$ choices per step. The leading terms agree at
-$k=(D+W)/2$.
-
-\subsection*{Two forms of the result}
-
-It will be useful to allow upper bounds throughout. Let $D,W$ be integers
-with $1\le W\le D$, $|N[v]|\le D$ for all vertices $v$, and
-$\omega(G)\le W$. Here $N(v)$ is the open neighbourhood and
-$N[v]=N(v)\cup\{v\}$. Put
+Throughout, $N(v)$ is the open neighbourhood, $d(v)=|N(v)|$ and
+$N[v]=N(v)\cup\{v\}$. We allow integer upper bounds
+\[
+ |N[v]|\le D,\qquad \omega(G)\le W,\qquad 1\le W\le D.
+\]
+Thus $D\ge\Delta(G)+1$ for nonempty $G$. The empty graph needs no
+colours. Write
 \[
  g=D-W,\qquad K_0=\ceil{\frac{D+W}{2}}=D-\floor{g/2},
- \qquad B(D)=128\ceil{\log_2 D}\ceil{D^{3/4}} .
+ \qquad b(x)=2^{16}\ceil{\log_2 x}\ceil{\sqrt{x}}
 \]
+for positive integral $x$, and write $b=b(D)$.
 
-\begin{theorem}\label{thm:main}
-Every such graph satisfies
+\begin{theorem}[Ordinary colouring]\label{thm:main}
+For every such graph,
 \begin{equation}\label{eq:main}
- \chi(G)\le \min\{D,\ K_0+2B(D)\}.
+ \chi(G)\le\min\{D,\ K_0+2b(D)\}.
+\end{equation}
+If $g\ge1$, then
+\begin{equation}\label{eq:gap}
+ \chi(G)\le\min\{D,\ K_0+2b(\min\{D,100g\})\}.
 \end{equation}
 \end{theorem}
 
-In particular, if $\omega=o(\Delta)$ then
-$\chi\le(1/2+o(1))\Delta$, with no restriction on the number of vertices.
-When $W$ approaches $D$, even a sublinear error in $D$ can exceed the
-entire saving. We can measure the error in terms of $g$ itself.
+The errors in~\eqref{eq:main} and~\eqref{eq:gap} are respectively
+$O(\sqrt D\log(2D))$ and $O(\sqrt g\log(2g))$, with absolute constants.
+In particular $\omega=o(\Delta)$ implies $\chi\le(1/2+o(1))\Delta$,
+regardless of the number of vertices.
 
-\begin{theorem}\label{thm:gap}
-If $g\ge1$, one can replace $B(D)$ in~\eqref{eq:main} by
-$B(\min\{D,100g\})$. For every fixed $g\ge0$ one has $\chi(G)\le K_0$
-for all sufficiently large $D$ depending on $g$. Consequently, for
-every fixed $0\le c<1/2$ there exists $D_c$ such that for all $D\ge D_c$
-and all $1\le W\le D$,
+\subsection*{The local midpoint}
+
+A vertex of maximum degree may lie in no large clique. For example,
+in the disjoint union of a star with $2t-1$ leaves and a clique of
+order $t\ge2$, the two global parameters give a midpoint of $3t/2$,
+whereas the largest local midpoint is $t+1$.
+Let $\omega_v$ denote the largest order of a clique containing $v$.
+For $D\ge2$ put
+\[
+ \ell=\ceil{\log_2 D},\qquad
+ k_v=\ceil{\frac{d(v)+1+\omega_v}{2}},\qquad
+ B=2^{18}\ceil{\sqrt{D\ell^3}}.
+\]
+A list assignment $L$ specifies the permitted colours at each vertex.
+A partial $L$-colouring properly colours an induced subgraph from its
+lists. A \emph{hole} is an uncoloured vertex. A \emph{maximum} partial
+colouring colours as many vertices as possible from the given lists.
+
+\begin{theorem}[Local colouring]\label{thm:local}
+Let $D\ge2$. If
+\[
+              |L(v)|\ge\min\{d(v)+1,\ k_v+B\}\quad(v\in V(G)),
+\]
+there is a maximum partial $L$-colouring with fewer than $B$ holes
+in every open neighbourhood. In particular, for nonempty $G$,
+\begin{equation}\label{eq:local}
+ \chi(G)\le\min\left\{D,\,
+       \max_{v\in V(G)}\ceil{\frac{d(v)+1+\omega_v}{2}}+2B\right\}.
+\end{equation}
+\end{theorem}
+
+Both parameters in~\eqref{eq:local} are evaluated at one vertex.
+The error is $O(\sqrt D\log^{3/2}(2D))$. King's local conjecture
+asks for $\chi(G)\le\max_v k_v$. Edwards and King~\cite{EK} state
+this conjecture and propose a further strengthening that averages
+over the ends of an edge. Kelly and Postle~\cite{KP} conjecture
+that lists of size $k_v$ at $v$ suffice for a full colouring.
+They prove an $\varepsilon$-version for large maximum degree under
+an additional lower bound on $|L(v)|-\omega_v$.
+
+\subsection*{The coefficient of the gap}
+
+Reed~\cite{Reed} proved a saving of $\floor{cg}$ for some absolute
+$c>0$ with the actual graph parameters. His large-clique theorem
+gives the rounded midpoint for sufficiently large $\Delta$ when
+$\omega\ge(1-1/70{,}000{,}000)\Delta$. Molloy and Reed~\cite{MR}
+proved the fractional bound $(D+W)/2$ without rounding.
+
+For sufficiently large maximum degree the argument of King and
+Reed~\cite{KR} gives $c=1/130{,}000$, as recorded by Bonamy,
+Perrett and Postle~\cite{BPP}, who obtained $1/26$. Delcourt and
+Postle~\cite{DP} announced $1/13$ for list colouring. Using the
+neighbourhood sparsity estimate of Delcourt and Postle,
+Hurley, de Joannis de Verclos and Kang~\cite[Theorem~1.10 and
+Remark~3.1]{HJK} obtained $0.119$. They also gave $0.113$ using
+an estimate of Kelly and Postle~\cite{KP}. A preprint of
+Uyar~\cite{Uyar} reports $41/250=0.164$.
+
+The gap estimate~\eqref{eq:gap} handles every sufficiently large
+gap for any fixed $c<1/2$. The small gaps require exact rounding.
+
+\begin{theorem}[Exact rounding]\label{thm:gap}
+For every fixed integer $g\ge0$, one has $\chi(G)\le K_0$ whenever
+$W=D-g$ and $D$ is sufficiently large in terms of $g$.
+Consequently, for each fixed $0\le c<1/2$ there is a $D_c$ such
+that for all $D\ge D_c$ and all $1\le W\le D$,
 \begin{equation}\label{eq:coeff}
  \chi(G)\le D-\floor{c(D-W)}=\ceil{(1-c)D+cW}.
 \end{equation}
 \end{theorem}
 
-Removing the sublinear error at $c=1/2$ for arbitrary growing gaps
-remains open.
+The five-cycle example makes $1/2$ the supremum of these coefficients.
+The exact rounded midpoint for arbitrary growing gaps remains open.
 
-\subsection*{Why move the uncoloured vertices?}
+\subsection*{Lists and reserves}
 
-One route to a saving uses missing edges in a critical graph to give
-several neighbours of a vertex the same colour. The difficulty is to
-turn a local density estimate into a saving of half the gap. We start
-with a partial $k$-colouring that colours as many vertices as possible.
-Call its uncoloured vertices \emph{holes}. Our aim is to disperse them
-until every neighbourhood contains few holes.
+Write $\ch(G)$ for the least $k$ such that every assignment of
+lists of size at least $k$ admits a full colouring. For a colour $c$,
+its \emph{occurrence graph} is $G[\{v:c\in L(v)\}]$.
 
-A hole sees all $k$ colours. At most $D-1-k$ of them occur twice or
-more among its neighbours. Thus the hole can take any of at least
-$2k-D+1$ colours by moving to the unique neighbour of that colour.
-These directed edges are related to Rabern's lonely edges~\cite{Rabern}.
-His lonely path lemma starts from singleton colour classes in an optimal
-colouring. Here the starting vertices carry no colour, and the paths
-we need may meet.
-
-Consider a coloured vertex $v$. The holes that can move to $v$ form
-a clique. Indeed, two nonadjacent holes could both take its colour,
-gaining one coloured vertex. In a single step we therefore have at
-most $W$ possible starts at $v$, against at least $2k-D+1$ choices at
-each start. The two quantities balance precisely at the scale of
-Reed's conjecture. Taking $k=K_0+B(D)$ gives us a surplus in the
-forward direction.
-
-When $W$ is proportional to $D$, this surplus is small compared with
-$W$. To exploit it we need many steps. Simply iterating the one-step
-count runs into a problem. Two paths with colour sequences $(a,b,c)$
-and $(d,b,c)$ can end at the same vertex of colour $c$ through
-\emph{different} vertices of colour $b$. The two owners of $b$ are
-automatically nonadjacent. A simultaneous shift, however, would give
-$b$ to the owners of $a$ and $d$. It is the adjacency of these earlier
-vertices that matters.
-
-This suggests counting \emph{colours backwards}. Fix the endpoint and
-a suffix of the colour sequence. Choose one vertex for each possible
-preceding colour. If two representatives are nonadjacent, follow
-their tails up to the first meeting. The first repeated colour goes
-to the two representatives. Every later repeated colour goes to
-two vertices originally of the same colour. The tails therefore fit
-together. To gain a coloured vertex we need only reach their beginnings
-from distinct holes, using disjoint sets of colours outside the suffix.
-A continuation test lets us replace the prefixes in this way. Where it
-fails, the obstruction itself bounds the number of paths that stop there.
-
-With at most $W$ choices backwards and $R=W+B(D)$ forwards, the
-probability of reaching a given vertex at step $j$, summed over starts,
-is at most $(W/R)^j$. We propose paths independently at a small
-proportion of the holes and discard every conflicting proposal. A
-count of trees of conflicts lets us decrease the number of holes in
-every crowded neighbourhood simultaneously. Repetition leaves fewer
-than $B(D)$ holes in each neighbourhood. The second $B(D)$
-in~\eqref{eq:main} supplies fresh colours to finish greedily.
-
-\section{Paths in a maximum partial colouring}\label{sec:paths}
-
-A partial $k$-colouring is a proper colouring of an induced subgraph
-with colours in $[k]=\{1,\ldots,k\}$. Fix one, $\phi$, with the largest
-possible number of coloured vertices, and let $H$ be its set of holes.
-Write $x\to y$ if $y$ is a coloured neighbour of $x$ and
-\[
- N(x)\cap\phi^{-1}(\phi(y))=\{y\}.
-\]
-All arrows in this section and the next refer to the original $\phi$.
-
-We use paths $P=(x_0,x_1,\ldots,x_j)$ with $x_0\in H$,
-$x_{i-1}\to x_i$ and pairwise distinct colours
-$c_i=\phi(x_i)$ for $1\le i\le j$. The vertices are necessarily distinct.
-The \emph{shift} along $P$ assigns $c_i$ to $x_{i-1}$ for every $i$
-and leaves $x_j$ uncoloured. The arrow condition protects each
-assignment against unchanged neighbours. The new assignments have
-distinct colours, so the result is another maximum partial colouring.
-
-\paragraph{Forward choices.}
-Fix positive integers $T,R$ such that
-\begin{equation}\label{eq:extension}
- R\le 2k-D+1-T .
+\begin{theorem}[Arbitrary lists]\label{thm:partial}
+Let $D\ge2$.
+\begin{enumerate}
+\item If all lists have size at least $K_0+b$, there is a maximum
+partial $L$-colouring whose hole set $H$ satisfies
+\begin{equation}\label{eq:holes}
+             |N(v)\cap H|<b\qquad(v\in V(G)).
 \end{equation}
-Every path of length $j<T$ has at least $R$ extensions. To see this,
-shift along it. The new hole $x_j$ sees every colour by maximality of
-the number of coloured vertices. If $s$ colours occur just once there,
-then $2k-s\le D-1$. Discard the at most $j$ colours used on the path.
-All remaining colour classes are unchanged, so each remaining unique
-occurrence gives an arrow of $\phi$ out of $x_j$. This argument includes
-$j=0$. Fix deterministically $R$ such extensions at every path of
-length less than $T$.
+\item If all lists have size at least $K_0+9b$, there is a distribution
+on partial $L$-colourings for which
+$\Pr(v\in H)\le 2e^{-b/2}$ at every vertex $v$.
+\end{enumerate}
+\end{theorem}
 
-\paragraph{Continuation.}
-Construct the path laws $\PP_h$, $h\in H$, together in order of
-increasing length. A prefix reaching level $j$ before the stopping
-decision there is an \emph{arrival}. At level zero all paths continue.
-At $1\le j<T$, continue all arrivals at $v$ if the following test
-holds, and stop all of them otherwise.
+The two conclusions measure different aspects of the uncoloured set.
+The first lets us finish greedily with a reserve of $b$ colours at
+each hole, provided its already coloured neighbours leave the reserve
+available. The second controls the expected weight of the holes for
+any nonnegative vertex weights.
 
-\begin{quote}
-For every $S\subseteq[k]$ with $|S|\le 2T$ and every $J\subseteq H$
-with $|J|\le1$, some arrival $(x_0,\ldots,x_j=v)$ at this level has
-$x_0\notin J$ and $c_1,\ldots,c_{j-1}\notin S$.
-\end{quote}
+\begin{theorem}[Completing list colourings]\label{thm:reserves}
+For $D\ge2$, each of the following conditions suffices for a full
+$L$-colouring.
+\begin{enumerate}
+\item Each $L(v)$ contains disjoint sets $A_v,S_v$ of sizes $K_0+b,b$,
+respectively, with $S_v\cap A_u=\varnothing$ for every ordered
+adjacent pair $(v,u)$.
+\item All lists have size at least $K_0+9b$ and each component of
+every occurrence graph has order at most $2^{b/4}$.
+\item For integers $a,t\ge0$, all lists have size at least
+$K_0+2b+a+t$ and each vertex $v$ has at most $a$ neighbours $u$
+with $|L(u)\setminus L(v)|>t$.
+\end{enumerate}
+In general,
+\begin{equation}\label{eq:order}
+ \ch(G)\le K_0+O\bigl(\sqrt D\log(2D)+\log(2+|V(G)|)\bigr).
+\end{equation}
+\end{theorem}
 
-The final colour is exempt. Each continuing path chooses uniformly
-among its $R$ extensions, so a level-$j$ arrival has mass $R^{-j}$ in
-the law of its start. All paths stop at $T$ if still running. The
-test uses all possible arrivals and is decided before any random draws.
+In particular $\ch(G)\le K_0+o(D)$ whenever $|V(G)|=2^{o(D)}$; for
+small orders $|V(G)|\le 2K_0+1$, exact list Reed already follows from
+Ohba's conjecture~\cite{NRW} together with~\cite[Corollary~4.4]{Rabern}.
+There is also an order-independent bound for graphs in which small
+sets cover the edges with bounded multiplicity at vertices.
 
-\section{Counting arrivals from the end}\label{sec:backward}
+\begin{theorem}[Edge covers by vertex sets]\label{thm:cover}
+Let $D\ge2$ and let $r\ge1$ be an integer. Suppose a family of sets
+of at most $2^{b/4}$ vertices covers all edges, meaning that both ends
+of each edge occur together in some set. If each vertex belongs to
+at most $r$ sets, then
+\begin{equation}\label{eq:cover}
+ \ch(G)\le\min\{D,\ K_0+b+\ceil{2rD(8b/D)^{1/r}}\}.
+\end{equation}
+For a given assignment of lists of at least the size on the right,
+it suffices to have such a cover separately for each occurrence graph.
+\end{theorem}
 
-\begin{lemma}\label{lem:backward}
-Let $1\le j\le T$. At most $W^j$ arrivals of length $j$ end at a given
-vertex $v$. At most $W^{j-1}$ of them start at a prescribed hole.
-For any $1\le i<j$, at most $W^{j-1}$ of them have a prescribed
-colour at position $i$.
+The sets may overlap and need not be cliques. For each fixed $r$ the
+additive error has order $O_r\bigl(D^{1-1/(2r)}\log^{1/r}(2D)\bigr)$.
+In a line graph, for instance, the stars of the underlying simple graph
+give such a cover with $r=2$; each star is a clique in the line graph
+and hence has order at most $D\le2^{b/4}$.
+
+\subsection*{Why count backwards?}
+
+In a maximum partial colouring from a common palette of $k$ colours,
+a hole sees all $k$ colours. At least $2k-D+1$ occur just once in
+its neighbourhood. Taking one of these colours moves the hole to its
+unique owner. Conversely, the holes that can move to a given vertex
+form a clique. Two nonadjacent ones could both take its colour at the
+cost of clearing just that vertex. Thus the forward count first exceeds
+the backward bound $W$ at about the midpoint. Rabern's lonely path
+lemma~\cite{Rabern} also uses unique neighbours, starting from
+singleton classes of an optimal colouring.
+
+We need many steps to exploit a small excess of forward choices.
+Consider paths with colour sequences $(a,b,c)$ and $(d,b,c)$ that
+end at the same vertex of colour $c$. They can pass through different
+vertices of colour $b$. A simultaneous shift gives $b$ to the owners
+of $a$ and $d$, so it is the adjacency of these earlier vertices
+that matters. We count a single branch for $b$, pooling all its
+possible owners.
+
+There is a further gain from pooling lengths. After a fixed suffix
+the next symbol read backwards can be a colour or the starting hole
+itself. Both compete for places in one clique, and a start terminates
+its branch. The resulting bound controls the sum of visit probabilities
+over all lengths. To prove the clique assertion we replace the two
+prefixes before their common suffix. A distribution saved at each
+sufficiently often visited vertex makes these replacements possible.
+
+Sections~\ref{sec:paths}--\ref{sec:menus} construct the paths and
+replace their distributions by finite menus. Section~\ref{sec:round}
+selects many shifts simultaneously. The menus keep the dependency
+degree polynomial in $D$ even for long paths. We finish the ordinary
+and list colourings in Sections~\ref{sec:reduce} and~\ref{sec:reserves}.
+Section~\ref{sec:dp} treats correspondence colouring, and
+Section~\ref{sec:fixed} proves Theorem~\ref{thm:gap}.
+
+\section{Moving a hole}\label{sec:paths}
+
+We prove the partial colouring assertions of Theorems~\ref{thm:local}
+and~\ref{thm:partial}(1) together. First set aside every vertex with
+at least $d(v)+1$ colours. Work on the induced graph $J$ of the
+remaining vertices, keeping $D,W,d(v),\omega_v$ from $G$. All lists
+on $J$ are finite. We shall test the number of holes in $N(v)$ for
+\emph{every} $v\in V(G)$, including those set aside. Any partial
+colouring on $J$ extends greedily over all the vertices set aside,
+and if it was maximum on $J$ the extension is maximum on $G$, by
+restriction. We may assume $J$ is nonempty.
+
+\subsection{Choices and stopping times}
+
+In the global case write $R=W+b$. For $x\in V(J)$ use the following
+parameters, with $R_x=w_x+s$ in both rows.
+\[
+\begin{array}{c|ccc}
+ & s & w_x & T\\ \hline
+ \text{global} & b & W & \ceil{R\ell/b}\\
+ \text{local} & B & \omega_x & \ceil{2D\ell/B}
+\end{array}
+\]
+In the global case $K_0+b<D$, so $W+2b<D$ and $W<R<D$.
+In the local case $k_x+B<d(x)+1$ on $J$, so $2B<D$.
+In particular, in both cases
+\[
+ 2s<D,\qquad s\ge2^{16}\ell\sqrt D,\qquad
+ w_x<R_x<2D,\qquad D\ge16 .
+\]
+In the global case $T\le2R\ell/b$, and in the local case
+$T\le3D\ell/B$. Thus $T\le s<D$ and
+\begin{equation}\label{eq:timebounds}
+ \frac{T\ell}{s}\le
+ \begin{cases}
+  2D\ell^2/b^2\le 2^{-31} &\text{globally},\\
+  3D\ell^2/B^2\le 3/(2^{36}\ell) &\text{locally}.
+ \end{cases}
+\end{equation}
+
+Fix a maximum partial $L$-colouring $\phi$ of $J$, with hole set $H$.
+Write $x\to y$ if $y$ is a coloured neighbour of $x$ in $J$,
+$\phi(y)\in L(x)$ and $y$ is the only neighbour of $x$ of colour
+$\phi(y)$. All arrows refer to this one colouring.
+A path $P=(x_0,\ldots,x_j)$ starts in $H$, follows arrows and has
+distinct colours $c_i=\phi(x_i)$ for $1\le i\le j$. Its vertices
+are distinct. The \emph{shift} along $P$ assigns $c_i$ to $x_{i-1}$
+and leaves $x_j$ uncoloured. The arrows ensure permission and
+exclude conflicts with unchanged neighbours. The new assignments
+have distinct colours, so the resulting partial colouring is maximum.
+A length-zero shift does nothing.
+
+Every such path of length $j<T$ ending at $x$ has at least $R_x$
+extensions. After shifting, the new hole $x$ sees every colour of
+$L(x)$, since otherwise it could be filled. If $u$ colours of $L(x)$
+occur just once, then $2|L(x)|-u\le d(x)$, even if some neighbours
+use colours outside $L(x)$. Exclude the $j$ path colours. All other
+classes are unchanged, leaving at least
+\[
+ 2|L(x)|-d(x)-j\ \ge\ w_x+1+2s-j\ \ge\ R_x
+\]
+original arrows of unused colours. Here we used $2K_0\ge D+W$ in
+the global case and $2k_x\ge d(x)+1+\omega_x$ in the local case.
+
+Fix $R_x$ such extensions at each prefix ending at $x$. A uniform
+choice among them gives the following weight and elapsed time to a path.
+\begin{equation}\label{eq:weight}
+ a(P)=\prod_{i=0}^{j-1}\frac1{R_{x_i}},\qquad
+ \tau(P)=\sum_{i=0}^{j-1}\frac1{R_{x_i}} .
+\end{equation}
+Stop extending at the first time $\tau(P)\ge\ell/s$. This happens
+at length $T$ in the global case and by length $T$ in the local
+case since $R_x<2D$. Every prefix so obtained satisfies
+\begin{equation}\label{eq:time}
+                  \tau(P)\le(\ell+1)/s\le2\ell/s .
+\end{equation}
+Its weight is the probability of drawing it as a prefix from its
+own start, before imposing any other tests.
+
+\subsection{Backward words and admissible paths}\label{sub:open}
+
+A symbol is a colour or the identity of a hole, with the two alphabets
+disjoint. For a positive-length path ending at a specified vertex $v$,
+read the word
+\begin{equation}\label{eq:word}
+                 c_{j-1},c_{j-2},\ldots,c_1,x_0 .
+\end{equation}
+The last colour $c_j=\phi(v)$ is implicit. A one-step path gives just
+its start. The words form a rooted tree under the prefix relation,
+and a hole symbol always ends a branch. Each word determines at most
+one path. Indeed it gives the start and all forward colours, and at
+each step there is at most one original neighbour of the next colour
+by the arrow rule.
+
+We shall \emph{open} some coloured vertices one at a time. At an
+opening we save a distribution on paths ending at that vertex, to
+supply replacement prefixes later. Let $q_x(z)$ be the probability
+that symbol $z$ occurs in the saved word at $x$. In particular the
+final colour $\phi(x)$ has marginal zero. Set
+\[
+       \theta=\frac{4096\ell}{s},\qquad M=\frac1{4096\ell}.
+\]
+Here $1/D\le\theta<1$. The invariant at every open vertex is
+\begin{equation}\label{eq:marginals}
+ \sum_z q_x(z)\le T,\qquad
+ \max_z q_x(z)\le M,\qquad
+ \sum_z q_x(z)^2<1/32.
+\end{equation}
+
+For any current set of open vertices, an \emph{admissible arrival}
+is a positive-length prefix from the choices and stopping rule
+above such that each interior vertex $x_i$, $1\le i<j$, is open and
+\begin{equation}\label{eq:test}
+                      \sum_{r=i+1}^j q_{x_i}(c_r)\le1/8 .
+\end{equation}
+Neither endpoint is tested. Every positive-length prefix of an
+admissible arrival is admissible. In particular a closed vertex
+can receive paths before it opens.
+
+\section{Counting all lengths together}\label{sec:backward}
+
+We first prove the branching bound assuming~\eqref{eq:marginals}
+only at vertices already open. We then deduce the same invariant
+at the next vertex to be opened.
+
+\begin{lemma}[Backward branching]\label{lem:backward}
+Fix a coloured vertex $v$. At any node of the backward tree of
+admissible arrivals at $v$, choose one realizing vertex for each
+child symbol. These vertices form a clique. In particular, if there
+are $m_0$ children, then every possible realizing vertex $x$ has
+$w_x\ge m_0$.
 \end{lemma}
 
 \begin{proof}
-Fix a nonempty suffix $(c_{i+1},\ldots,c_j)$ of the colour sequence of
-an arrival at $v$. If $i>0$, choose one representative $x_i$ for each
-possible preceding colour, together with a witnessing arrival. We claim
-that these representatives form a clique. For $i=0$ the claim is that
-the possible starting holes for the entire sequence form a clique.
+A node with children fixes a common nonempty suffix of forward colours, say
+$c_{i+1},\ldots,c_j$, including $\phi(v)$. Index the tails by their
+distance from the end, so that the prefixes may have different
+lengths. A child specifies the preceding colour or a starting hole.
+On a witnessing path its representative is the vertex immediately
+before the suffix. A coloured representative is open, since it is
+interior. Representatives of distinct symbols are distinct.
 
-Suppose two representatives $x_i,y_i$ are nonadjacent. Their two tails
-end at $v$, so there is a first $m>i$ with $x_m=y_m$. A meeting can
-only occur at equal indices, since the suffix colours are distinct and
-neither initial vertex has a suffix colour. Once the tails meet, the
-unique-neighbour rule forces them to agree from then on.
+Suppose two such representatives $x_i,y_i$ are nonadjacent. Their
+tails meet at $v$, and can meet only at equal suffix indices, since
+the suffix colours are distinct. Let $m>i$ be the first meeting
+index. After a meeting the prescribed next colour forces the same
+next vertex on both tails.
+
+To use these tails together we need two distinct starts and prefixes
+with disjoint colours avoiding $S=\{c_{i+1},\ldots,c_j\}$. For each
+coloured representative draw a prefix from its saved distribution,
+independently of the other draw. Its full symbol set consists of its
+word and the fixed final symbol, namely its colour. A hole supplies
+the empty path at itself, with empty word and its identity as fixed
+symbol. The two fixed symbols are distinct and outside $S$.
+
+By~\eqref{eq:test} on the witnessing paths, the chance that either
+sampled word meets $S$ is at most $2/8$. By~\eqref{eq:marginals}
+the chance that either word hits the other fixed symbol is at most
+$2M$. The chance of a common word symbol is at most
+\[
+ \sum_z q_{x_i}(z)q_{y_i}(z)
+ \le \tfrac12\sum_z\bigl(q_{x_i}(z)^2+q_{y_i}(z)^2\bigr)<1/32,
+\]
+where a hole has the zero vector. Since the three bounds sum to less
+than one, there exist prefixes $P',Q'$ with disjoint full symbol
+sets avoiding $S$. In the notation of Figure~\ref{fig:fork},
+$a$ and $b$ denote the two distinct colours at the joins when both
+representatives are coloured.
 
 \begin{figure}[htbp]
 \centering
@@ -291,79 +491,127 @@ unique-neighbour rule forces them to agree from then on.
     node[above,text=ink,font=\footnotesize] {$c_{m+1},\ldots,c_j$}
     node[below,text=ink,font=\footnotesize] {unchanged} (v);
 \end{tikzpicture}
-\caption{Two shifts through the first meeting. Each box records the old
-and new colours, with $\circ$ for a hole and $\bullet$ for a filled
-start. The prefixes $P',Q'$ use disjoint colours. The tails have the
-same colour sequence, and both shifts stop at $x_m=y_m$. If $m=j$,
-the meeting vertex is $v$ itself.}\label{fig:fork}
+\caption{Two shifts through the first meeting, in the generic case
+$i>0$ with both representatives coloured. The indices align the common
+suffix, even when $P'$ and $Q'$ differ in length. Each box shows the
+old and new colours, with $\circ$ for a hole and $\bullet$ for a
+filled start. Intermediate boxes are suppressed when the meeting is
+early. Both shifts stop at $x_m=y_m$, which is $v$ if $m=j$.}
+\label{fig:fork}
 \end{figure}
 
-First suppose $i>0$. Write $a=\phi(x_i)$, $b=\phi(y_i)$, so $a\ne b$,
-and let $S=\{c_{i+1},\ldots,c_j\}$. The two original prefixes were
-continued at level $i$ because $i<j$. Apply the test at $x_i$ with
-forbidden colours $S\cup\{b\}$ to obtain a prefix $P'$ from a hole $h$.
-Let $A'$ consist of \emph{all} colours of $P'$, including $a$. Apply
-the test at $y_i$ with forbidden colours $S\cup A'$ and forbidden
-hole $h$ to obtain $Q'$ from $h'\ne h$. The two forbidden colour sets
-have size at most $j\le 2T$. Neither contains the final colour of the
-prefix being chosen.
+The prefixes are vertex-disjoint, as a shared coloured vertex would
+give a common colour and a shared hole a common identity. Neither
+prefix meets a positive suffix position. Attach the old tails at
+their joins. Only the original arrows and distinct colours on each
+path are needed for shifting, so the concatenations may exceed the
+sampling horizon.
 
-The replacement prefixes are vertex-disjoint, and their colours avoid
-the suffix. Hence each meets the two tails only at its own join. As
-the arrows are fixed, we can append the old tails to the new prefixes.
-The concatenations are valid for shifting even if a particular extension
-was absent from the $R$ selected choices. If $i=0$, the two starting
-holes themselves serve as the disjoint prefixes.
+Shift both paths through the first meeting, clearing $x_m=y_m$
+once, as in Figure~\ref{fig:fork}. The only repeated assignments
+are $c_{i+1},\ldots,c_m$. The recipients of $c_{i+1}$ are nonadjacent
+by assumption. For $i+1<r\le m$ the two recipients of $c_r$ were
+distinct vertices of colour $c_{r-1}$ and hence nonadjacent. The
+arrows protect all assignments against unchanged neighbours. This
+fills two holes and creates only one, contradicting maximality.
 
-Shift both paths through their first meeting as in
-Figure~\ref{fig:fork}. The only repeated assignments are the colours
-$c_{i+1},\ldots,c_m$. The two recipients of $c_{i+1}$ are nonadjacent
-by assumption. For $i+1<r\le m$, the two recipients of $c_r$ were
-distinct vertices of colour $c_{r-1}$, hence nonadjacent. Unchanged
-neighbours cause no conflict by the arrow condition. We have filled
-two holes and created only one, at $x_m=y_m$. This contradicts
-maximality and proves both clique claims.
-
-The last colour is fixed by $v$. Reading backwards, there are at most
-$W$ choices at each of the preceding $j-1$ positions and at most $W$
-starting holes for the resulting sequence. A start and a colour sequence
-determine at most one path. Prescribing the start or any one of the
-$j-1$ colours removes a factor of $W$.
+Thus we branch once per possible preceding colour, pooling all the
+vertices that realize it, and once per possible start. No multiplicity
+returns at a leaf because the start determines the unique forward
+neighbour at each prescribed colour. Any realization of one child
+can be chosen with one realization of each other child. The resulting
+clique of order $m_0$ gives $m_0\le W$ globally and $m_0\le\omega_x$
+at each of its vertices locally.
 \end{proof}
 
-\paragraph{Where the paths stop.}
-If the test fails at $v$ at level $1\le j<T$, then every arrival there
-either starts at a single specified hole or has one of at most $2T$
-specified colours in one of its first $j-1$ positions. By
-Lemma~\ref{lem:backward}, there are at most
-$(1+2T(j-1))W^{j-1}\le 2T^2 W^{j-1}$ such arrivals.
-For $R>W$, separating the final level from early stops gives
-\begin{equation}\label{eq:end}
- \sum_{h\in H}\PP_h(P\text{ ends at }v)
- \le \left(\frac WR\right)^T+
-       \sum_{j=1}^{T-1}\frac{2T^2W^{j-1}}{R^j}
- \le \left(\frac WR\right)^T+\frac{2T^2}{R-W}.
-\end{equation}
+\subsection{Weights in the backward tree}
 
-We record two further consequences. For each $0\le j\le T$, the
-probability of visiting $v$ at position $j$, summed over starts, is
-at most $(W/R)^j\le1$. At zero this follows from the distinct starts.
-For $j<T$ the corresponding sum for \emph{assigning} a specified
-colour to $v$ at position $j$ is at most $1/R$. Indeed at most one
-extension assigns that colour, and a stopped path makes no further
-assignment.
+Continue to assume~\eqref{eq:marginals} at all open vertices and
+$R_x=w_x+s$ with $s>0$. At a fixed coloured endpoint let $\mathcal P$
+be the family of admissible arrivals of all lengths. For a set of
+symbols $S$ let $n_S(P)$ count the symbols of~\eqref{eq:word} in $S$.
 
-\section{Selecting many shifts at once}\label{sec:simultaneous}
+\begin{lemma}\label{lem:weights}
+With the above hypotheses,
+\begin{align}
+ \sum_{P\in\mathcal P}a(P)&\le1,&
+ \sum_{P\in\mathcal P:\,z\text{ in the word}} a(P)&\le 1/s
+                   &&\text{for each symbol }z,\label{eq:mass}\\
+ \sum_{P\in\mathcal P}a(P)e^{s\tau(P)}&\le1,&
+ \sum_{P\in\mathcal P}a(P)e^{n_S(P)}&\le1
+                   &&\text{if } |S|\le s/2.\label{eq:tilts}
+\end{align}
+\end{lemma}
 
-We will draw paths independently, one variable per hole. Whether a
-proposed path can be used depends on other proposals. Our main task
-is to bound the number of proposals lost to this dependence in a
-single neighbourhood.
+\begin{proof}
+The factors in~\eqref{eq:weight} are exactly those of the backward
+edges, including the start and excluding the endpoint. At a node
+with $m_0>0$ children every realizing vertex satisfies
+$R_x\ge m_0+s$ by Lemma~\ref{lem:backward}. We can therefore bound
+each factor by $1/(m_0+s)$ uniformly over all leaves below its edge,
+even if the owner depends on the leaf. Summing products from the
+leaves upwards gives total mass at most one, since the child bounds
+sum to at most one and each leaf contributes the empty product.
 
-\subsection*{Two probability estimates}
+For the single-symbol bound, induct upwards using only factors below
+the current node. A leaf contributes zero for a symbol still to be
+encountered. At most one child edge carries $z$. If it is present,
+use the full subtree bound for this child and the induction bound
+for the others, giving at most
+\[
+              \frac1{m_0+s}+\frac{m_0-1}{s(m_0+s)}\le\frac1s .
+\]
+If absent the bound is $m_0/(s(m_0+s))$. For the first tilt, use
+$e^{-u}\ge1-u$ to get
+\[
+              \frac{e^{s/R_x}}{R_x}
+                 \le \frac1{R_x-s}\le\frac1{m_0}.
+\]
+For the second, at most $|S|$ child factors are multiplied by $e<3$,
+so the sum of their bounds and those of the other children is at
+most $(m_0+2|S|)/(m_0+s)\le1$. The same upward induction proves
+both estimates.
+\end{proof}
 
-We give the forms we use, including the conditional version of the
-local lemma needed in Section~\ref{sec:fixed}.
+For constant $R=W+b>W$, the single-symbol estimate also follows by
+summing $\sum_{i=0}^{T-1}W^i R^{-i-1}\le1/b$. At depth $i$ each of
+at most $W^i$ nodes offers at most one edge with that symbol.
+The crucial point for visits is that a start ends its branch. The
+mass bound in~\eqref{eq:mass} pays for all lengths at once.
+
+\subsection{Opening vertices}\label{sub:induction}
+
+Start with no open vertices. Whenever an unopened coloured vertex $x$
+has total admissible arrival weight $a\ge\theta$, open it and save
+the distribution assigning probability $a(P)/a$ to each of its
+current arrivals. We check~\eqref{eq:marginals} at this moment.
+The sum of the marginals is at most $T$ by length, and each is
+at most $1/(sa)\le M$ by~\eqref{eq:mass}.
+
+Let $S$ consist of the $s/2$ largest marginals, or all of them if
+there are fewer ($s$ is even). By convexity and~\eqref{eq:tilts},
+\[
+ \exp\left(\sum_{z\in S}q_x(z)\right)
+    =\exp(\EE n_S)\le\EE e^{n_S}\le1/a.
+\]
+Thus their sum is at most $\log(1/a)\le\log D\le\ell$, where $\log$
+is natural. Each remaining marginal is at most $2\ell/s$, whence
+\[
+ \sum_z q_x(z)^2\le M\ell+2\ell T/s<1/32
+\]
+by~\eqref{eq:timebounds}. This proves the invariant.
+
+Each distribution is frozen on opening. Opening another vertex can
+only add admissible paths. After at most $|V(J)|$ openings the
+process terminates, with~\eqref{eq:mass}--\eqref{eq:tilts} valid
+at all coloured vertices and arrival weight less than $\theta$ at
+every closed one.
+
+\section{Sampling paths and reducing their supports}\label{sec:menus}
+
+We use the following elementary probability estimates. The conditional
+form of the local lemma will also serve for the bijections in
+Section~\ref{sub:finish}.
 
 \paragraph{Local lemma.}
 Let a graph on a finite family of events have maximum degree $d_0$.
@@ -386,45 +634,155 @@ rule gives the assertion. For events determined by independent variables
 it suffices to join events using a common variable.
 
 \paragraph{Tails.}
-Let $Y$ be a sum of independent indicators with weights in $[0,M]$,
-where $M>0$, and let $\mu=\EE Y$. For real $s$, the chord bound on
+Let $Y$ be a sum of independent random variables taking values in
+$[0,F]$, where $F>0$, and let $\mu=\EE Y$. For real $s$, the chord bound on
 $[0,1]$ gives $e^{su}\le1+u(e^s-1)$. Applying this to each summand
-divided by $M$ and multiplying yields
+divided by $F$ and multiplying yields
 \[
- \EE e^{sY/M}\le \exp\bigl((e^s-1)\mu/M\bigr).
+ \EE e^{sY/F}\le \exp\bigl((e^s-1)\mu/F\bigr).
 \]
 Markov's inequality at $s=\log 2$ and $s=-\log 2$ gives
 \begin{equation}\label{eq:tails}
- \Pr(Y\ge a)\le e^{(\mu-a\log 2)/M},
+ \Pr(Y\ge a)\le e^{(\mu-a\log 2)/F},
  \qquad
- \Pr(Y\le\mu/2)\le e^{-(1-\log 2)\mu/(2M)} .
+ \Pr(Y\le\mu/2)\le e^{-(1-\log 2)\mu/(2F)} .
 \end{equation}
-Here $\log$ denotes the natural logarithm. Integrating $1/x$ on
-$[1,2]$ and comparing it with its minimum and its chord gives
-$1/2<\log 2<3/4$.
+Integration of $1/x$ on $[1,2]$, using the tangent at $3/2$ and the
+chord, gives $2/3\le\log 2<3/4$. Thus the lower tail is at most
+$e^{-\mu/(8F)}$. We use $2<e<3$, immediate from the exponential series.
 
-\subsection*{Conflicting proposals}
+\subsection{A path law at each hole}
 
-Assume $R>W$. Independently for each hole $h$, activate it with
-probability $p\in(0,1]$ and, if active, draw a path with law $\PP_h$.
-Two proposals \emph{conflict} if their paths share a vertex or their
-shifts assign the same colour to adjacent vertices. Keep exactly the
-active paths in no conflict. Their simultaneous shifts are proper,
-since a single shift is proper against unchanged neighbours and every
-pair of new assignments is compatible. They preserve the number of
-holes and hence maximality.
+Keep the final open set and all its saved distributions fixed.
+From $h\in H$ draw a path by the uniform forward choices, stopping
+at the first closed coloured vertex or at time at least $\ell/s$,
+whichever comes first. Reject the path if~\eqref{eq:test} fails at
+any interior vertex. We prove that the acceptance probability is
+greater than $1/2$ for each individual start.
 
-For any fixed proposal, the sum over other holes of the probabilities
-of proposing an active path in conflict with it is at most
+Condition on a prefix to an open $x_i$ at which the draw continues.
+For a later step $r$, let $Y_r=q_{x_i}(c_r)$ and let
+$\delta_r=1/R_{x_{r-1}}$ be its time increment. After stopping,
+use zero for both quantities up to step $T$. Given the past, the
+increment is known. The choices at a step have distinct colours,
+so~\eqref{eq:marginals} gives
+\[
+ 0\le Y_r\le M,\qquad \EE(Y_r\mid\text{past})\le T\delta_r.
+\]
+The chord bound gives
+$\EE(\exp((Y_r-2T\delta_r)/M)\mid\text{past})\le1$.
+Multiply by successive conditioning. Since the sum of the remaining
+time increments is at most $2\ell/s$ by~\eqref{eq:time},
+\[
+ \Pr\left(\sum_{r>i}Y_r>1/8\,\middle|\,\text{prefix}\right)
+ \le\exp\bigl((4T\ell/s-1/8)/M\bigr)\le e^{-256\ell}
+\]
+by~\eqref{eq:timebounds}. The union bound over at most $T\le D$
+tests proves the assertion.
+
+Write $\PP_h$ for the law conditional on acceptance. For every
+$v\in V(J)$ and colour $c$,
+\begin{equation}\label{eq:law}
+ \begin{aligned}
+  \sum_h\PP_h(P\text{ visits }v)&\le2,\\
+  \sum_h\PP_h(P\text{ assigns }c\text{ to }v)&\le2/R_v,\\
+  \sum_h\PP_h(P\text{ ends at }v)&\le s/(1024D).
+ \end{aligned}
+\end{equation}
+Indeed, before conditioning, an accepted visit to a coloured vertex
+has an admissible prefix, of probability at most its weight.
+Equation~\eqref{eq:mass} sums these weights over every start and
+length under the hypotheses $R_x=w_x+s>w_x$ and
+\eqref{eq:marginals}. At an initial hole there is only its own empty
+prefix. An assignment to $v$ needs one further prescribed step, of
+probability at most $1/R_v$. For endpoints, a closed coloured
+vertex has total arrival weight less than $\theta$. An open endpoint
+requires $\tau(P)\ge\ell/s$, giving total weight at most
+$e^{-\ell}\le1/D$ by~\eqref{eq:tilts}. No path ends at an initial
+hole. Conditioning costs at most a factor of two in each sum, and
+$2\max\{\theta,1/D\}\le s/(1024D)$ since $s^2\ge2^{32}D\ell^2$.
+
+We also have a bound at one start for a colour used anywhere on
+the path. At each step the conditional probability of using it is
+at most the time increment. Summing expectations and
+using~\eqref{eq:time} before conditioning gives
+\begin{equation}\label{eq:onecolour}
+             \PP_h(P\text{ uses }c)\le4\ell/s .
+\end{equation}
+
+\subsection{Finite menus}
+
+A single hole might reach a large fraction of a ball of radius $T$.
+To limit the number of simultaneous choices that can affect a given
+neighbourhood, sample $m=D^6$ paths independently at each hole from
+$\PP_h$, also independently between holes. We can fix the resulting
+menus so that the laws $\Pr_h$ uniform on their entries, counting
+repetitions, satisfy
+\begin{equation}\label{eq:menu}
+ \begin{aligned}
+  \sum_h\Pr_h(P\text{ visits }v)&\le8,\\
+  \sum_h\Pr_h(P\text{ assigns }c\text{ to }v)&\le8/R_v,\\
+  \sum_h\Pr_h(P\text{ ends at }v)&\le s/(128D),\\
+  \Pr_h(P\text{ uses }c)&\le16\ell/s .
+ \end{aligned}
+\end{equation}
+The last line will be needed only in the local case.
+
+To see this, multiply each target by $m$ to obtain a threshold
+$a$ for a sum of independent indicators. By~\eqref{eq:law}
+and~\eqref{eq:onecolour} its mean is at most $a/4$. Each threshold
+is at least $m/D=D^5$ because $R_v<2D$ and $128\le s<D$.
+By~\eqref{eq:tails} the failure probability is at most $e^{-D^5/4}$.
+At a vertex only original colours of neighbours can be assigned,
+so the first three lines require at most $D+2$ tests there. In the
+last line only colours originally present within distance $T$ of
+the start are relevant. A ball of radius $r$ has size at most $D^r$
+by successive closed neighbourhoods. Hence there are at most
+$D+2+D^T$ tests per vertex. Each test uses only trials at starts
+within distance $T$ of its index. The dependency degree plus one
+is at most $(D+2+D^T)D^{2T}$. For $D\ge16$ and $T\le D$,
+\[
+ \log\bigl(4(D+2+D^T)D^{2T}\bigr)\le(3D+4)D<D^5/4.
+\]
+The local lemma proves~\eqref{eq:menu}. In particular each vertex
+belongs to at most $8m$ entries over all menus.
+
+\section{Dispersing the holes}\label{sec:round}
+
+The scale of the error can now be seen in the global case. A path
+of length $T=\ceil{R\ell/b}$ has time about $\ell/b$. A proposed
+assignment can conflict at any of $D-1$ neighbours, with total
+probability at most $8/R$ per neighbour before activation. We can
+therefore activate a fraction of order $R/(TD)$ of the holes.
+In a neighbourhood with $b$ holes this gives order $b^2/(D\ell)$
+active starts. Taking $b$ of order $\sqrt D\,\ell$ makes this
+quantity logarithmic in $D$, enough for the polynomial dependency
+degree supplied by the menus.
+
+Fix menus satisfying~\eqref{eq:menu}. Independently at each hole,
+activate it with probability $p$ and, if active, propose a uniformly
+chosen menu entry. Proposals conflict if their paths meet in a vertex
+or assign the same colour to adjacent vertices. We specify which
+proposals \emph{lose} a conflict and discard every proposal that
+loses to at least one other active proposal. In the global case
+both proposals lose. Locally, one assignment may have many more
+choices than the other, so we sometimes discard only one of them.
+In either case the retained paths are vertex-disjoint and mutually
+compatible. Their simultaneous shifts give a maximum partial colouring.
+
+\subsection{Conflicts for the global bound}
+
+Here $s=b$, $R=W+b>W$ and $T=\ceil{R\ell/b}$. Take
+$p=R/(2^{16}TD)$. For a fixed proposal at one hole the sum over
+other holes of the probabilities of proposing an active path in
+conflict with it is at most
 \begin{equation}\label{eq:rate}
- \lambda=p\bigl((T+1)^2+T^2D/R\bigr).
+ \lambda=8p(T+1+TD/R)\le24/2^{16}<1/512 .
 \end{equation}
-For each of at most $T+1$ vertices on the fixed path, there are $T+1$
-possible positions on another path. The sum over starting holes at
-each position is at most one before activation. For each of at most
-$T$ assignments, there are at most $D$ neighbours and $T$ positions
-at which another path can assign the same colour, each with summed
-probability at most $1/R$. These are the estimates following~\eqref{eq:end}.
+Indeed, use the first line of~\eqref{eq:menu} at each of at most
+$T+1$ vertices of the path, and the second line at the neighbours
+of each of at most $T$ recipients. Both bounds already sum over
+all positions on the other path.
 
 \begin{lemma}\label{lem:forest}
 Suppose $\lambda\le1/512$. For $X\subseteq H$, let $Z_X$ count the
@@ -454,7 +812,7 @@ most $p|X|\lambda^r$. To see this, remove a nonroot leaf. Fix the
 labels of the remaining tree and expose just their proposals. When
 the remaining tree is present, the sum over unused labels of the
 probabilities of an active leaf conflicting with its parent is at
-most~\eqref{eq:rate}, by independence. Iteration leaves just the
+most $\lambda$ by~\eqref{eq:rate} and independence. Iteration leaves just the
 root, whose summed activation probability is $p|X|$.
 
 There are at most $4^r$ shapes, by recording the down and up steps of
@@ -473,99 +831,149 @@ since the fraction is at most $2/63$. Markov's inequality and
 $\log 2>1/2$ give~\eqref{eq:forest}.
 \end{proof}
 
-\section{Dispersing the holes}\label{sec:parameters}
+\subsection{Directed losses for the local bound}\label{sub:loss}
 
-The choice of scales comes from three requirements. With $R-W=B$,
-a path length of order $(R/B)\log D$ makes the final-level term in
-\eqref{eq:end} small. To control conflicts we need $pT^2D/R$ small,
-whereas to apply the local lemma we need $pB$ large compared with
-$T\log D$. When $R$ is of order $D$, taking $T$ of order $D^{1/4}$
-and $p=D^{-1/2}$ balances these requirements at $B$ of order
-$D^{3/4}\log D$. We check the constants for the whole range of $R$.
-
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Greedy colouring gives the bound $D$. This also deals with $D=1$,
-and the empty graph needs no colours. For $D\ge2$ put
+Now $s=B$, $R_x=\omega_x+B$ and $T=\ceil{2D\ell/B}$. Take
 \[
- \ell=\ceil{\log_2 D},\qquad B=B(D),\qquad d=D^{1/4},
+                          p=B/(2^{20}D\ell).
 \]
-and choose
-\[
- k=K_0+B,\qquad R=W+B,\qquad
- T=\ceil{R\ell/B},\qquad p=D^{-1/2}.
-\]
-If $k\ge D$, the greedy bound suffices. Otherwise $W+2B<D$ and $R<D$.
-As $B\ge128\ell d^3$, this implies $d>256$. Since $R\ell/B\ge1$,
-\[
- T\le\frac{2R\ell}{B}\le\frac d{64}\le B,
- \qquad
- \frac{T^2D}{R}\le\frac{4D^2\ell^2}{B^2}\le\frac{d^2}{4096}.
-\]
-We have $2k-D+1\ge W+2B+1$, so~\eqref{eq:extension} holds.
-Also $(T+1)^2\le4T^2D/R$, whence
-$\lambda\le 5/4096<1/512$ in~\eqref{eq:rate}.
-
-For each vertex the total probability in~\eqref{eq:end} is at most
-\begin{equation}\label{eq:load}
- e^{-BT/R}+\frac{2T^2}{B}
- \le \frac1D+\frac{2T^2}{B}\le\frac{B}{128D}.
+A path loses to another if they meet in a vertex, or if it assigns a
+colour to $x$ and the other assigns that colour to a neighbour $y$
+with $R_y\ge R_x$. Every conflict causes at least one loss. The
+orientation lets us use $8/R_y\le8/R_x$ when charging a loss to an
+assignment at $x$. Thus, for a fixed path $P=(x_0,\ldots,x_j)$,
+the sum over other starts of the probabilities of active proposals
+to which it loses is at most
+\begin{equation}\label{eq:out}
+ 8p(T+1)+8pD\sum_{i=0}^{j-1}1/R_{x_i}
+       \le48pD\ell/B\le1/4096,
 \end{equation}
-Indeed $BT/R\ge\ell$ and $e^{-\ell}\le 2^{-\ell}\le1/D$. For the last
-inequality use $B\ge256$ and
+by~\eqref{eq:menu}, \eqref{eq:time} and $T\le3D\ell/B$.
+
+We also need a bound in the reverse direction. Fix $P$ and one
+different start. Conditional on activation at that start the
+probability of losing to $P$ is at most
+\begin{equation}\label{eq:in}
+                   \delta=16T\ell/B\le2^{-30}/\ell .
+\end{equation}
+Indeed, any conflict entails a common colour. A shared vertex must
+have been coloured originally because the starts differ, and its
+original colour occurs on both paths. Apply the last line
+of~\eqref{eq:menu} to the at most $T$ colours of $P$ and then
+use~\eqref{eq:timebounds}.
+
+\begin{lemma}\label{lem:directed}
+Under the local choices above, let $X\subseteq H$ have size
+$u\ge B/2$, and let $Z$ count its active losers. Then
 \[
- \frac{128}{B}+\frac{256T^2D}{B^2}
- \le\frac12+\frac{256}{4096\cdot128^2}<1 .
+ \Pr(Z\ge pu/4)\le8\bigl(e^{-1/(1024\delta)}+e^{-pu/128}\bigr).
 \]
+\end{lemma}
 
-\paragraph{One round.}
-Start with a maximum partial $k$-colouring and make proposals as in
-Section~\ref{sec:simultaneous}. At a vertex $v$ write $X=H\cap N(v)$
-and $m=|X|$. We ask for the following two conditions at every $v$.
-\begin{enumerate}
-\item At most $pB/16$ active paths end in $N(v)$, counted before any
-conflicts are removed.
-\item If $m\ge B/2$, at least $pm/2$ holes of $X$ activate and at most
-$pm/4$ active holes of $X$ have a conflict.
-\end{enumerate}
+\begin{proof}
+One proposal could be responsible for many losses. To expose those
+proposals separately from the paths they defeat, independently put
+each start in one of two classes $A,C$ by a fair coin. Let $Z'$ count
+the active members of $X\cap A$ losing to some active member of $C$.
+Given the proposals, each loss has a witness across the partition
+in the required direction with probability at least $1/4$, by fixing
+one witness. Thus $\EE(Z'\mid\text{proposals})\ge Z/4$. Since
+$0\le Z'\le Z$, for $Z>0$ the conditional probability of $Z'\ge Z/8$
+is at least $1/8$. Consequently
+\begin{equation}\label{eq:partition}
+                  \Pr(Z\ge pu/4)\le8\Pr(Z'\ge pu/32).
+\end{equation}
 
-The endpoint count is a sum of independent indicators, one per hole.
-By~\eqref{eq:load} its mean is at most $(D-1)pB/(128D)\le pB/128$. Its upper
-tail is at most $e^{-pB/64}$ by~\eqref{eq:tails}. The activation count
-has mean $pm$ and lower tail at most $e^{-pm/8}$. Lemma~\ref{lem:forest}
-bounds the conflict tail by $e^{-pm/16}$. Hence the probability of
-failure at $v$ is at most $3e^{-pB/64}$.
-
-Only variables at holes within distance $3T+2$ of $v$ are needed.
-A path ending in $N(v)$ starts within distance $T+1$, and a path
-from $X$ can conflict only with paths starting within distance $2T+1$
-of its own start. The probability laws are already fixed. Join failures
-whose vertices are at distance at most $6T+4$. A ball of radius $r$
-has at most $D^r$ vertices, by taking closed neighbourhoods successively.
-Thus the degree of the dependency graph plus one is at most $D^{10T}$.
-The local lemma applies, since $pB/64\ge2d\ell$, $\ell\ge\log D$ and
+Fix the partition. Expose the proposals in $C$. For $j\in C$ let
+$U_j=0$ if $j$ is inactive. Otherwise let $U_j$ be the sum over
+$h\in X\cap A$ of the probabilities that the proposal at $h$ is
+active and loses to the realized path at $j$. The variables $U_j$
+are independent, each bounded by $pu\delta$ by~\eqref{eq:in}.
+Their sum has mean at most $pu/4096$, by first conditioning on
+activity and the path at each $h$ and then using~\eqref{eq:out}.
+With $F=pu\delta$, the upper tail in~\eqref{eq:tails} yields
 \[
- 12D^{10T}e^{-pB/64}\le 12D^{(10/64-2)d}<1 .
+ \Pr\left(\sum_{j\in C}U_j>pu/256\right)
+ \le \exp\left(\frac{1/4096-(\log 2)/256}{\delta}\right)
+ \le e^{-1/(1024\delta)}.
 \]
-
-\paragraph{Iteration.}
-Fix a successful outcome and shift all retained paths. When $m\ge B/2$,
-they fill at least $pm/4$ old holes of $N(v)$ and create at most
-$pB/16$ new ones there. The new count is at most
-\[
- m-pm/4+pB/16\le m-pB/16.
-\]
-A path with both ends in $N(v)$ contributes to both counts.
-When $m<B/2$, the new count is below $B/2+pB/16<B$.
-
-The new partial colouring is again maximum, so we may rebuild the laws
-and repeat. A count below $B$ stays below $B$, and every count still
-at least $B$ drops by at least $pB/16$ in the next round. After at most
-$\ceil{16D/(pB)}+1$ rounds every neighbourhood contains fewer than $B$
-holes. The graph induced by the holes now has maximum degree less than
-$B$. Greedily colouring it with $B$ fresh colours proves~\eqref{eq:main}.
+Given the proposals in $C$, the indicators counted by $Z'$ are
+independent and have total mean at most $\sum_j U_j$ by a union
+bound. When this is at most $pu/256$, \eqref{eq:tails} with $F=1$
+bounds the probability of $Z'\ge pu/32$ by $e^{-pu/128}$. The
+bounds hold for each partition. Averaging and
+applying~\eqref{eq:partition} proves the lemma.
 \end{proof}
 
-\section{Measuring the error in terms of the gap}\label{sec:reduce}
+\subsection{Simultaneous progress}\label{sub:round}
+
+Use the appropriate $s,p$ and loss rule in each case. At every
+$v\in V(G)$ put $X=H\cap N(v)$ and $u=|X|$. Impose two requirements.
+\begin{enumerate}
+\item At most $ps/16$ active paths end in $N(v)$, before any
+proposals are discarded.
+\item If $u\ge s/2$, at least $pu/2$ members of $X$ activate and
+at most $pu/4$ active members of $X$ lose.
+\end{enumerate}
+The endpoint count and the activation count are each sums of
+independent indicators. The first has mean at most $ps/128$ by
+\eqref{eq:menu}, and the second has mean $pu$. Thus the respective
+failure probabilities are at most $e^{-ps/64}$ and $e^{-pu/8}$
+by~\eqref{eq:tails}. In the global case Lemma~\ref{lem:forest}
+bounds the loss tail by $e^{-pu/16}$. Hence the probability of any
+failure at $v$ is at most $3e^{-pb/64}$, where
+\[
+                 pb\ge b^2/(2^{17}D\ell)\ge 2^{15}\ell .
+\]
+In the local case $pB\ge2^{16}\ell^2$. When the second requirement
+applies, $pu\ge pB/2$ and $\delta\le2^{-30}/\ell$. Thus
+Lemma~\ref{lem:directed} gives a total failure probability at $v$
+of at most $18e^{-256\ell}$. This last bound suffices in both cases.
+
+A variable is the activity and choice at one hole. The endpoint
+test at $v$ uses at most $8Dm$ variables. For each of at most $D$
+starts in $X$ there are $m$ paths. Each path visits at most $T+1$
+vertices, and the union of their closed neighbourhoods meets at most
+$8Dm(T+1)$ menu entries by~\eqref{eq:menu}. This includes every
+possible conflicting path. The number of variables at a test vertex
+is therefore at most
+\[
+                     8Dm+D+8D^2m^2(T+1)\le D^{18}.
+\]
+Conversely one variable can affect endpoint counts at at most $mD$
+vertices and activation counts at at most $D$. Its menu can meet or
+come within one edge of at most $8Dm^2(T+1)$ entries, each with a
+start adjacent to at most $D$ test vertices. Its own losses are
+tested at the neighbours of its start. Thus one variable occurs in
+at most $D^{18}$ tests as well, using $D\ge16$, $m=D^6$ and $T\le D$.
+The dependency degree plus one is at most $D^{36}$. Since
+$72D^{36}e^{-256\ell}<1$, the local lemma gives all requirements
+simultaneously.
+
+After shifting, a count $u\ge s/2$ becomes at most
+\[
+                     u-pu/4+ps/16\le u-ps/16 .
+\]
+A path with both ends in $N(v)$ contributes to both changes.
+A count below $s/2$ remains below $s/2+ps/16<s$. Hence every count
+below $s$ stays below it, and every count still at least $s$ drops
+by at least $ps/16$ in the next round. The new colouring is maximum,
+so we rebuild the arrows, distributions and menus from it. After at
+most $\ceil{16D/(ps)}+1$ rounds every count is below $s$. Extending
+over the vertices set aside proves Theorem~\ref{thm:partial}(1)
+and the partial assertion of Theorem~\ref{thm:local}.
+
+For~\eqref{eq:local} use a common palette of $\max_v k_v+B$ colours.
+Every remaining hole has fewer than $B$ neighbours among the holes,
+so $B$ fresh colours suffice greedily. Together with the greedy
+bound $D$ this completes Theorem~\ref{thm:local}.
+
+\section{Ordinary colouring and the gap}\label{sec:reduce}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The greedy bound gives $D$ and handles $D=1$. For $D\ge2$ apply
+Theorem~\ref{thm:partial}(1) to a common palette of size $K_0+b$.
+Greedily assigning $b$ new colours to the holes proves~\eqref{eq:main}.
 
 Suppose $g\ge1$ and $D>100g$. We can spend one colour to lower both
 $D$ and $W$ by one. This is the near-complete case of the method of
@@ -596,9 +1004,10 @@ has order at most $D$. The inequality restores the bound $D-2g$
 on the intersection, proving the claim.
 
 Keep $b_0=D-2g$ vertices of the intersection in each class. Choose
-one uniformly and independently per class and forbid the simultaneous
-selection of the ends of any specified edge between classes. Each
-event has probability $1/b_0^2$. Each candidate has at most $g$
+one uniformly and independently per class. Consider the
+edges between retained candidate sets of distinct classes.
+For each such edge forbid selection of both its
+ends. Each event has probability $b_0^{-2}$. Each candidate has at most $g$
 neighbours outside its class, since it lies in a $W$-clique. Thus each
 event shares a variable with at most $2b_0g$ others. As $b_0>98g$,
 \[
@@ -609,20 +1018,253 @@ $W$-cliques, start with the empty choice. Extend the choice to a
 maximal independent set. Deleting this set destroys every $W$-clique
 and costs every surviving vertex at least one neighbour.
 
-Continue until the graph is empty or the degree bound has reached
-$D'=\min\{D,100g\}$. The gap stays fixed and $K_0$ decreases by
-one at each deletion. Apply Theorem~\ref{thm:main} to the remainder,
-giving each deleted set its own colour. This proves the first part
-of Theorem~\ref{thm:gap}. In particular, the error is at most
-$2B(100g)=O(g^{3/4}\log(2g))=o(g)$ as $g\to\infty$.
+Give the deleted set one colour of its own. We can now decrease
+both upper bounds by one, preserving $g$ and decreasing $K_0$ by
+one. Repeat until the graph is empty or the bound has reached
+$D'=\min\{D,100g\}$. In the former case we have spent at most the
+original $K_0$ colours. In the latter use~\eqref{eq:main} with $D'$
+and $W'=D'-g$ on the remainder. Adding back the colours spent gives
+\eqref{eq:gap}, also when $D\le100g$ and no deletion was needed.
+\end{proof}
+
+\section{Finding reserves for lists}\label{sec:reserves}
+
+\subsection{Separation and occurrence components}
+
+Suppose $D\ge2$ and the main sets $A_v$ and reserves $S_v$ satisfy
+Theorem~\ref{thm:reserves}(1). Apply Theorem~\ref{thm:partial}(1)
+to the main sets. No main assignment at a neighbour of $v$ uses a
+colour of $S_v$, and previously filled holes exclude at most $b-1$
+of its colours. Greedily filling the holes proves the assertion.
+
+A global partition of the colour names need not give even one colour
+on each side at every vertex (the classical non-$2$-colourability
+obstruction of~\cite{ERT}). Give one vertex each of the $s$-subsets
+of $[2s-1]=\{1,\ldots,2s-1\}$ as its list. Every bipartition has
+a side of size at least $s$ containing a whole list. The vertices
+can even be arranged in a path. At the other extreme, independent
+choices at individual vertices can fail on a single edge. With lists
+$\{1,2\}$ at both ends, the main choice $1$ at one end can block the
+entire reserve $\{1\}$ at the other.
+
+Fix an integer $t\ge b$ and truncate each list to $s=K_0+b+8t$
+entries, assuming it had at least this size. Truncation can only
+shrink or split occurrence components. If $s\ge D$ use greedy
+colouring. Otherwise, for each colour and each component of its
+occurrence graph, independently mark that colour throughout the
+component with probability $4t/s$. At a given vertex the number $Y$
+of marks has mean $4t$ and is a sum of independent indicators.
+By~\eqref{eq:tails} and $\log 2\ge2/3$,
+\begin{equation}\label{eq:marks}
+        \Pr(Y<t)\le e^{-t/2},\qquad
+        \Pr(Y>8t)\le e^{-4t/3}.
+\end{equation}
+A vertex passing both tests has at least $b$ marked and $K_0+b$
+unmarked colours. Marks agree across each edge carrying the colour.
+
+If every component has order at most $2^{t/4}$, each vertex test
+uses $s$ variables, each occurring in at most $2^{t/4}$ tests.
+Since $t\ge b\ge2^{16}\ell$,
+\[
+                       8D\,2^{t/4}e^{-t/2}\le8D e^{-t/4}<1 .
+\]
+The local lemma gives a simultaneous choice, and separation finishes
+the colouring. Taking $t=b$ proves Theorem~\ref{thm:reserves}(2).
+Taking $t=\max\{b,4\ceil{\log_2\max(2,|V(G)|)}\}$ gives
+$\ch(G)\le\min\{D,K_0+b+8t\}$ and hence~\eqref{eq:order}.
+
+For arbitrary occurrence graphs take $t=b$ and make the marks
+without conditioning. Delete the vertices that fail either test.
+On the surviving induced graph the marked and unmarked sets give
+separated reserves with the original bounds $D,W$. Choose a full
+colouring there for each outcome and leave just the deleted vertices
+uncoloured. By~\eqref{eq:marks} each vertex is missed with probability
+at most $2e^{-b/2}$. If $K_0+9b\ge D$ a greedy full colouring
+suffices. This proves Theorem~\ref{thm:partial}(2). In particular,
+taking expectations gives a partial colouring missing at most a
+$2e^{-b/2}$ fraction of any prescribed nonnegative vertex weight.
+
+\subsection{Lists that differ on few entries}
+
+Under Theorem~\ref{thm:reserves}(3) first set aside any infinite-list
+vertices for greedy completion. Order the union of the remaining lists
+once and for all. At $v$ reserve the first $b+a$ entries of its list
+and select $K_0+b$ main entries strictly after the first $b+a+t$.
+For a neighbour $u$ with $|L(u)\setminus L(v)|\le t$, the rank at
+$u$ of a common colour exceeds its rank at $v$ by at most $t$.
+Thus no main choice at such a neighbour can use a reserve entry
+at $v$. Only the at most $a$ exceptional neighbours can do so.
+Apply Theorem~\ref{thm:partial}(1) to the main sets. Filling the
+holes greedily costs at most $a+(b-1)<b+a$ reserve entries at any
+step. This proves Theorem~\ref{thm:reserves}(3).
+
+\subsection{Overlapping covering sets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+It suffices to work with a separate cover of each occurrence graph,
+since a cover of $G$ restricts to each of them. Add singleton sets
+for any uncovered isolated vertices. Put
+\[
+               p_0=(8b/D)^{1/r},\qquad
+               s=K_0+b+\ceil{2rDp_0}.
+\]
+If $s\ge D$, the asserted list size is $D$ and we colour greedily.
+Otherwise $p_0<1$ and $p_0\ge8b/D$, so $r\le D$. Truncate the lists
+to $s$ entries and restrict the covers accordingly.
+
+For each colour and each set in its cover toss an independent coin
+with success probability $p_0$. At a vertex put a colour on the
+reserve side if all its coins there succeed, and on the main side
+if none succeeds. Discard mixed outcomes. Each common colour at
+the ends of an edge has a shared coin there. Thus no reserve colour
+can be a main colour at a neighbour. This extends the reserve
+construction for list edge colouring used by Kahn~\cite{Kahn},
+where the trials for an edge are at its two ends.
+
+At a vertex the trials for different colours are independent.
+The expected reserve size is at least $sp_0^r\ge4b$, since
+$s\ge D/2$. By a union bound the expected number lost from the
+main side is at most $srp_0\le rDp_0$. By~\eqref{eq:tails} the
+probability of fewer than $b$ reserve entries is at most $e^{-b/2}$,
+and that of losing more than $2rDp_0$ main entries is at most
+$e^{-rDp_0/3}$. As $rDp_0\ge8b$, their sum is at most $2e^{-b/2}$.
+Each vertex test uses at most $sr\le D^2$ coins and each coin
+occurs in at most $2^{b/4}$ tests. The local lemma applies since
+\[
+                   8D^2\,2^{b/4}e^{-b/2}\le8D^2e^{-b/4}<1 .
+\]
+Retain $b$ reserve and $K_0+b$ main entries per vertex and apply
+Theorem~\ref{thm:reserves}(1).
+\end{proof}
+
+The reduction of Section~\ref{sec:reduce} uses a common palette in
+another way. Take two disjoint $W$-cliques with disjoint palettes,
+$W\ge3$, and join one extra vertex to a specified vertex of each.
+The two specified vertices form a maximal independent set meeting
+both maximum cliques. Any colours assigned to them are distinct.
+A surviving list at the extra vertex containing both choices loses
+two entries in this step. Likewise, the nonadjacent pairs used in
+Section~\ref{sec:fixed} may have disjoint lists. The unrestricted
+order-independent bound $\ch(G)\le K_0+o(D)$ remains open here.
+
+\section{Correspondence colouring}\label{sec:dp}
+
+In correspondence colouring, also called DP-colouring, each edge
+forbids a matching between the lists at its ends~\cite{DvoP}.
+An entry at a vertex has a \emph{blocker} at a neighbour if the
+entry chosen there is matched to it. A shift can still move a hole
+to its unique blocker. The difficulty is that a pair of compatible
+entries can become incompatible when moved one step back.
+
+\subsection{Four starts for a suffix in a graph of clique number three}
+
+Here is a $17$-vertex obstruction to transferring the backward
+clique argument to arbitrary matchings. For this example write
+$b,c$ for the two entries at each vertex.
+
+Take a triangle $x,y,z$, an edge
+$h_1h_2$ with both ends joined to $x$, and an edge $h_3h_4$
+with both ends joined to $y$. Forbid $(b,b)$ on all edges involving
+the $h_i$ so far, and $(c,c)$ on the three edges of $xyz$. For each
+$u\in\{h_1,h_2,h_3,h_4,z\}$ add a private pair of adjacent vertices,
+both joined to $u$. On the private edge forbid equality. From
+$u$ to each private vertex forbid just $(a_u,a_u)$, where
+$a_{h_i}=c$ and $a_z=b$. There are no other edges or forbidden pairs.
+
+Colour $x,y$ with $b$, $z$ with $c$, and each private pair
+with $b,c$, leaving all four $h_i$ as holes. This colours 13
+vertices. In any partial colouring, using $a_u$ at $u$ costs at
+least one private vertex. Disregard all such assignments at $u$
+when counting the seven original vertices, charging them against
+those losses. Among the rest there is at most one $b$ in each
+of $\{h_1,h_2,x\}$ and $\{h_3,h_4,y\}$, and at most one $c$
+on the triangle. Thus at most $10+3$ vertices can be coloured.
+
+Each hole can take $b$ from its unique blocker $x$ or $y$.
+Both of those vertices can then take $c$ from their unique blocker
+$z$. At each of $x,y$ the two one-step prefixes allow either
+one of their starts to be avoided, with no interior colours to test.
+For the common suffix
+$(b,c)$ ending at $z$ there are four starts, exceeding the clique
+number three. The only triangles are the central one, the two at
+its sides and the five on private pairs, and no fourth vertex is
+complete to any of them. Shifting one path from each side together
+would assign $c$ to both $x,y$, forbidden on their edge even though
+their original pair $(b,b)$ was allowed. Thus the two recipients
+of the second repeated colour can be incompatible. The clique
+implication fails even with disjoint prefixes for the two shifts.
+
+\subsection{Consistent transport on short cycles}
+
+\begin{theorem}\label{thm:dp}
+Suppose $D\ge2$, $K_0+b<D$ and $T=\ceil{(W+b)\ell/b}$.
+Start with equally many entries at all vertices and perfect matchings
+on the edges, viewed as bijections with inverse in the opposite
+direction. Suppose their composite is the identity around every
+simple cycle of length at most $4T+1$. Restrict the lists arbitrarily
+to at least $K_0+b$ entries each, keeping exactly the surviving
+matched pairs. Then some maximum partial correspondence colouring
+satisfies~\eqref{eq:holes}.
+\end{theorem}
+
+\begin{proof}
+On the ball of radius $2T$ about a vertex $v$, transport names from
+$v$ along a shortest-path tree before restriction (as in the local
+straightening of consistent matchings~\cite[Lemma~7]{DvoP}). Every nontree edge
+closes a simple cycle of length at most $4T+1$ with its tree path.
+Thus every edge of the ball forbids precisely equality of names,
+also on the retained entries. Two such namings on a connected common
+subgraph differ there by one permutation, since the identification
+at one vertex propagates across every edge.
+
+Work with the global parameters of Section~\ref{sec:paths}. Read
+entries on a path by transporting them along it to a common position,
+and require the resulting positive-position names to be distinct.
+An arrow requires the entry transported from the next vertex to be
+retained at the recipient and to have just that next vertex as a
+blocker. These conditions give a legal shift. A ball about the
+endpoint contains the path and the entire neighbourhood of the
+endpoint, so the forward extension count is unchanged.
+
+At an opening save the word distribution in the names of the
+endpoint. In~\eqref{eq:test} transport the suffix to the vertex
+being tested. For Lemma~\ref{lem:backward} at $v$ the two old tails
+lie within distance $T$ of $v$, and each replacement prefix extends
+at most $T$ more edges from its join. All the comparisons therefore
+take place in the same ball of radius $2T$. On each prefix the saved
+marginals are merely permuted into its naming, fixing hole identities.
+The proof of the lemma applies, including the simultaneous shift.
+The arrow condition still protects each assignment against unchanged
+neighbours outside the ball.
+
+The weight, opening and rejection estimates now hold in these local
+names. In~\eqref{eq:law} and the first three lines of~\eqref{eq:menu}
+test assignments to individual entries at their recipients. We omit
+the last line of~\eqref{eq:menu}, used only for directed losses.
+An assigned entry specifies at most one conflicting entry at each
+neighbour, so~\eqref{eq:rate} still holds with the same constants.
+The forest estimate and the iteration in Section~\ref{sub:round}
+use just these conflicts, visits and endpoints. They prove the claim.
+\end{proof}
+
+A full correspondence colouring follows if each vertex has $b$
+additional reserve entries unmatched to all main entries at each
+neighbour. Each previously filled hole blocks at most one such entry.
 
 \section{Exact rounding for a fixed gap}\label{sec:fixed}
 
-The fixed-gap conclusion also follows from Reed's large-clique
-theorem~\cite{Reed}. We give a proof using only the preceding sections
-so that Theorem~\ref{thm:gap} is self-contained. Fix $g$, put
-$E=\floor{g/2}$ and $k=D-E$, and take $D$ sufficiently large in terms
-of $g$. We may assume $E\ge1$, since otherwise greedy colouring suffices.
+There is a short route to Theorem~\ref{thm:gap} using Reed's
+large-clique theorem~\cite{Reed}. Since $W=D-g$ is only an upper
+bound, first adjoin a disjoint $K_W$. The resulting graph has clique
+number $W$ and maximum degree $\Delta'$ between $W-1$ and $D-1$.
+For fixed $g$ and sufficiently large $D$, $\Delta'$ is large and
+$W\ge(1-1/70{,}000{,}000)\Delta'$. Reed's theorem gives at most
+$\ceil{(\Delta'+1+W)/2}\le K_0$ colours. Restrict to $G$ and
+proceed directly to Section~\ref{sub:uniform}.
+
+For a self-contained proof fix $g$, put $E=\floor{g/2}$ and
+$k=D-E=K_0$, and take $D$ sufficiently large in terms of $g$.
+We may assume $E\ge1$, since otherwise greedy colouring suffices.
 
 The difficulty is a clique almost as large as the palette. After
 colouring its neighbours, even one colour forbidden everywhere on
@@ -644,7 +1286,7 @@ $\eta=1/(100(g+1))$ & Tolerance for missing neighbours in a clique\\
 $K=\lfloor D^{1/10}\rfloor$ & Maximum deficit of an extracted clique\\
 $Q=K^{1/2}$ & Threshold for neighbours in extracted cliques\\
 $L=K^{1/10}$ & Cross degree allowed at a sampled position\\
-$b=\lfloor K^{1/4}\rfloor$ & List size for a scarce colour\\
+$\beta=\lfloor K^{1/4}\rfloor$ & List size for a scarce colour\\
 $A=\lceil D/K^2\rceil$ & Threshold for scarcity\\
 $p=K^{-1/8}$ & Sampling probability for positions and list entries\\
 \bottomrule
@@ -680,10 +1322,10 @@ at $i$ form a family. Each group will take one colour, distinct within
 its family, and we exclude all family colours from $V_i$. Write
 \[
  n=|V_i|=D-s-t,\qquad f=h-u,\qquad
- \ell=s+t+u-h,\qquad m=k-f-n=\ell-E .
+ \rho=s+t+u-h,\qquad m=k-f-n=\rho-E .
 \]
 There are $f$ groups, leaving $n+m$ colours for the $n$ vertices of
-the core. Since $h/2\le t+u\le h$, we have $s-h/2\le\ell\le s$.
+the core. Since $h/2\le t+u\le h$, we have $s-h/2\le\rho\le s$.
 In particular
 \[
  m\ge\left(1-\frac1{2(1-\eta)}\right)s-\frac g2
@@ -708,7 +1350,8 @@ two estimates we need are
 \end{equation}
 For the second line use $m\ge s-h/2-E$ and $2E\le g$.
 The last line follows from $h\le s/(1-\eta)$, $s\ge g$ and
-$(3g+1)\eta<1$. In particular $0\le r\le \ell$. We restore subscripts
+$(3g+1)\eta<1$. Also $r\ge0$ by the bound on $h$, and $r\le\rho$
+since $t+u\ge h/2\ge2\eta h$. We restore subscripts
 on these quantities when several cores are in use.
 
 \subsection{Sampling positions in the cores}\label{sub:sample}
@@ -775,7 +1418,7 @@ $K=o(pD)$ positions of $F_i$.
 As we colour vertices outside the cores, say a colour \emph{covers}
 a position of $F_i$ if some such neighbour has that colour, ignoring
 the groups at $i$ itself. A colour is \emph{heavy} at $i$ if it covers
-at least $M_i-b$ positions. We shall maintain
+at least $M_i-\beta$ positions. We shall maintain
 \begin{equation}\label{eq:heavy}
            \#\{\text{heavy colours at }i\}\le m_i
                 \qquad\text{at every type I core}.
@@ -791,13 +1434,14 @@ over colours, are at most $r_iM_i$.
 First colour $R_1=\{x\in R_0:a_x<Q\}$. This set is disjoint from
 all $H_i$ for large $D$. The induced graph has closed neighbourhoods
 of size at most $D$ and clique number at most $D-K$, by the stopping
-rule for the $C_i$. Section~\ref{sec:reduce}, now with the growing
-gap $K$, gives a colouring with at most
+rule for the $C_i$. Apply~\eqref{eq:gap} with the upper bounds $D$ and $D-K$.
+The gap is now $K$, so the number of colours needed is at most
 \[
- D-\floor{K/2}+2B(100K)\le D-\floor{K/4}
+ D-\floor{K/2}+2b(100K)\le D-\floor{K/4}
 \]
-colours for large $D$. This leaves at least $K/6$ fresh colours among
-the $k$ colours.
+for large $D$, since $2b(100K)=O(\sqrt K\log(2K))=o(K)$.
+This leaves at least $\floor{K/4}-E\ge K/6$ fresh colours
+in our palette of size $k$.
 
 The purpose of these fresh colours is to destroy heavy colours supported
 by many positions with a unique neighbour of that colour. Select each
@@ -808,7 +1452,7 @@ recolouring. We can meet the following requirements simultaneously.
 \item Fewer than $M_i/2$ positions in each $F_i$ see a selected neighbour.
 \item Fix a sample $F_i$ and a colour. If at least $\eta M_i$ positions
 there see exactly one neighbour of that colour in $R_1$, then at least
-$b+1$ of those positions have that neighbour selected.
+$\beta+1$ of those positions have that neighbour selected.
 \end{enumerate}
 
 For the first requirement the mean is at most $K/100$. For the second,
@@ -822,22 +1466,22 @@ sets of positions. The expected number selected is at least
  \frac{K}{100D}\,\frac{\eta M_i}{Q}
  \ge \frac{\eta(1-\eta/3)}{100}K^{3/8},
 \]
-which dominates $b$. The bounds~\eqref{eq:tails} give failure
+which dominates $\beta$. The bounds~\eqref{eq:tails} give failure
 probabilities smaller than every fixed inverse power of $D$.
 The locality observation in Section~\ref{sub:sample} and the local
 lemma give a suitable selection. Recolour the selected vertices
 greedily with fresh colours, using the first requirement.
 
 No fresh colour is heavy by the second requirement. An original colour
-that loses $b+1$ unique positions cannot be heavy either. Thus a heavy
-original colour covered at least $M_i-b$ positions before recolouring,
+that loses $\beta+1$ unique positions cannot be heavy either. Thus a heavy
+original colour covered at least $M_i-\beta$ positions before recolouring,
 fewer than $\eta M_i$ of them with just one neighbour of that colour.
 It used at least
 \[
-                  2(M_i-b)-\eta M_i
+                  2(M_i-\beta)-\eta M_i
 \]
 original incidences. By~\eqref{eq:incidence}, $m_i+1$ such colours
-would use more than $r_iM_i$ incidences, since $(m_i+1)b=O(Kb)=o(M_i)$.
+would use more than $r_iM_i$ incidences, since $(m_i+1)\beta=O(K\beta)=o(M_i)$.
 This proves~\eqref{eq:heavy} at this stage.
 
 \paragraph{The other vertices outside the families.}
@@ -850,14 +1494,14 @@ Only a sample with exactly $m$ heavy colours can be put in violation
 of~\eqref{eq:heavy} by one assignment. Its nonheavy colours together
 cover, with multiplicity, at most
 \[
-                rM-m(M-b)\le EM+mb
+                rM-m(M-\beta)\le EM+m\beta
 \]
 positions by~\eqref{eq:incidence}. An additional heavy colour must
-already cover at least $\eta M/2-b$ positions, because $x$ sees at
+already cover at least $\eta M/2-\beta$ positions, because $x$ sees at
 most $(1-\eta/2)M$ of them. Thus the number of forbidden choices due
 to this sample is at most
 \[
-                \frac{EM+mb}{\eta M/2-b}\le\frac{4(E+1)}{\eta}
+                \frac{EM+m\beta}{\eta M/2-\beta}\le\frac{4(E+1)}{\eta}
 \]
 for large $D$. The argument also covers $m=0$. There are at most
 $2pa_x$ samples met by $N(x)$, so these exclusions cost $o(a_x)$
@@ -896,16 +1540,16 @@ is exactly coverage. Since $M=|F_i|\ge(1-\eta/3)pD$,
 Each scarce colour uses more than $M-A$ incidences there. Their number
 is at most
 \[
-               \frac{rM}{M-A}=r+O(KA/M)\le\ell+o(1),
+               \frac{rM}{M-A}=r+O(KA/M)\le\rho+o(1),
 \]
-hence at most $\ell$ by integrality. In particular a colour with fewer
-than $b$ available positions in $F_i$ is scarce, since $b<A$, and
+hence at most $\rho$ by integrality. In particular a colour with fewer
+than $\beta$ available positions in $F_i$ is scarce, since $\beta<A$, and
 heavy, so there are at most $m$ such colours by~\eqref{eq:heavy}.
 
-Omit exactly $m$ colours, taking first those with fewer than $b$
+Omit exactly $m$ colours, taking first those with fewer than $\beta$
 available positions, then other scarce colours, then any others needed.
-At most $\ell-m=E$ scarce colours remain. For each of them fix a list
-of exactly $b$ available positions in $F_i$. For each retained nonscarce
+At most $\rho-m=E$ scarce colours remain. For each of them fix a list
+of exactly $\beta$ available positions in $F_i$. For each retained nonscarce
 colour fix $A$ available positions in $F_i$. We will use these latter
 sets only to count how many choices survive the next step.
 
@@ -918,7 +1562,7 @@ the same position. We can obtain all three properties below. In the
 edge counts, an end in several retained lists is counted once per
 retained entry.
 \begin{enumerate}
-\item Each list retains between $pb/2$ and $2pb$ entries.
+\item Each list retains between $p\beta/2$ and $2p\beta$ entries.
 \item For each fixed set of $A$ positions of a nonscarce colour at
 type I, at most $A/4$ cross edges from that set end at retained entries.
 \item At each type II core, writing $X_i$ for the sum of its cross
@@ -926,7 +1570,7 @@ degrees, at most $X_i/2$ cross edges from the core end at retained
 entries.
 \end{enumerate}
 
-For the first property $pb$ has order $K^{1/8}$. For the second, the
+For the first property $p\beta$ has order $K^{1/8}$. For the second, the
 $A$ positions have cross degree at most $L$ and an opposite end belongs
 to at most $E$ lists. Thus the expected count is at most $pEAL=o(A)$,
 since $pL=K^{-1/40}$. For the third the mean is at most $pEX_i=o(X_i)$.
@@ -934,17 +1578,17 @@ At type II at least $\eta D/8$ positions have cross degree greater than
 $L$ for large $D$, because $n=D-O(K)$ and $|U_i|<(1-\eta/4)D$.
 Thus $X_i\ge\eta DL/8$. In either edge count one trial has weight at
 most $L$, by the cross degree of the position on the list. Now
-$pb$, $A/L$ and $X_i/L$ all grow at least as positive powers of $D$.
+$p\beta$, $A/L$ and $X_i/L$ all grow at least as positive powers of $D$.
 Use~\eqref{eq:tails} and the local lemma as in Section~\ref{sub:sample}.
 
 Choose one position uniformly and independently from each thinned
 list. Forbid each specified pair of choices that uses the same position
 twice or places the same colour on adjacent positions in distinct cores.
-Each event has probability at most $4/(pb)^2$. At most $2pb(E+L)$
+Each event has probability at most $4/(p\beta)^2$. At most $2p\beta(E+L)$
 events involve a given list. Indeed, each of its entries belongs to
 at most $E$ lists in its own core, and each of its at most $L$ cross
 neighbours belongs to at most one list of that colour. The dependency
-degree is therefore at most $4pb(E+L)$. Since $E+L=o(pb)$, the local
+degree is therefore at most $4p\beta(E+L)$. Since $E+L=o(p\beta)$, the local
 lemma gives compatible choices.
 
 Make these assignments. At each type I core, every retained nonscarce
@@ -1010,8 +1654,9 @@ event displayed above and condition on avoiding any collection of
 its nonneighbours, with positive probability. From a configuration
 in which the event holds, swap $x$ with a different position in its
 core that allows $a$ and whose current colour is allowed at $x$.
-There are at least $A/2-K-1\ge A/3$ choices. Independently perform
-the corresponding swap for $y$ in its core. Each new assignment
+There are at least $A/2-K-1\ge A/3$ choices.
+For every such choice, make any of the corresponding swaps in the other core.
+There are again at least $A/3$ choices, now for $y$. Each new assignment
 uses either the specified position or the specified colour in that
 core. Thus none can create an event we conditioned on avoiding.
 
@@ -1026,36 +1671,58 @@ at most $9/A^2$. Since
 the conditional local lemma gives simultaneous avoidance. This
 completes the $k$-colouring and proves the fixed-gap assertion.
 
-\subsection{Uniformity below one half}
+\subsection{Uniformity below one half}\label{sub:uniform}
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:gap}]
-Fix $0\le c<1/2$. For every sufficiently large $g$,
+Fix $0\le c<1/2$. Since $2b(100g)=O(\sqrt g\log(2g))=o(g)$,
+there is an integer $g_c\ge1$ such that
 \[
-                    2B(100g)+1\le (1/2-c)g .
+                 2b(100g)+1\le (1/2-c)g\qquad(g\ge g_c).
 \]
-Section~\ref{sec:reduce} and $\floor{g/2}\ge g/2-1$ now give
-$\chi(G)\le D-\floor{cg}$. The maximum of the thresholds for the
-finitely many smaller gaps gives a single $D_c$ for all $W$.
+For these gaps, \eqref{eq:gap} and $\floor{g/2}\ge g/2-1$ give
+$\chi(G)\le D-cg\le D-\floor{cg}$. For $0\le g<g_c$ use the
+fixed-gap assertion and $\floor{g/2}\ge\floor{cg}$. The maximum
+of the finitely many degree thresholds gives a single $D_c$ for
+all $W$. Finally $D-\floor{cg}=\ceil{(1-c)D+cW}$ since $D$ is
+integral.
 \end{proof}
 
-\section*{Finite verification}
+\section*{Finite checks}
 
-The companion program \texttt{verify\_asymptotic\_reed\_half.py} uses
-integer and rational arithmetic. It enumerates the $1{,}099$ labelled
-graphs of orders one through five and their maximum partial colourings
-with holes up to relabelling the palette. It checks path extensions,
-backward counts and simultaneous shifts. Separate tests cover $560$
-pairs of branches with a prescribed first meeting, fixed branching
-in cliques, and a layered example with $R>W$. The fork and layered
-examples test local shift conditions without assuming maximality.
+The companion program \texttt{verify\_asymptotic\_reed\_half.py}
+uses integer and rational arithmetic. It takes all $1{,}099$ labelled
+graphs of orders one through five, with all nonempty lists from three
+names through order four and all two-element lists from those names
+at order five. Sorting the lists while ranging over labelled graphs
+gives $35{,}679$ tests representing $405{,}345$ labelled inputs.
+The $75{,}475$ maximum states with holes in these tests yield
+$124{,}452$ extensions and $209{,}947$ parallel outcomes. This
+sweep uses all available branches to depth three, opens vertices
+with two one-step witnesses and permits length-zero stops. There
+are $108$ third-step arrivals.
 
-The program also checks conflict moments on fixed graphs of order at
-most five, parameter inequalities, core counts including $m=0$, and
-the sample omission rule. It checks the Hall argument on boards of order
-three and the swaps and their inverses through order four.
-Sixteen negative controls must fail for the specified reasons. The
-tail estimates, simultaneous existence arguments and bounds for graphs
-of arbitrary order are proved analytically above.
+A separate eight-vertex example has four mutually adjacent holes.
+Join all four to $v,w$ of colour $2$, the first two to $x$ and the
+last two to $y$, both of colour $1$. Join $v$ to $x,y$ and add no
+other edges. Enumeration of all $3^8$ partial two-colour assignments
+confirms optimality. The four paths ending at $v$ with sequence
+$(1,2)$ have two owners of colour $1$ but just one backward colour
+branch and one path per start.
+
+Other tests include $2{,}880$ pairs of shifts, weighted trees,
+opening and rejection on small examples, component and cover marks,
+and the correspondence obstruction and local transports. The
+constructed pairs and layered example test the arrows directly.
+The conflict moments use fixed graphs through order five at
+$p=1/2048$. The partition tests use all directed loss relations
+through order four. The program checks selected parameter inequalities,
+$863{,}863$ core tuples including $560$ with no spare colours, and
+the sample omission rule. It tests Hall's condition on boards of
+order three, single-core swaps through order four and $110{,}592$
+paired swaps on boards of order three, including preservation and
+inversion. All $29$ negative controls must be rejected for their
+specified reasons. The general tail bounds, simultaneous existence
+arguments and asymptotic estimates are proved analytically.
 
 \section*{Author contributions and use of AI}
 
@@ -1063,7 +1730,7 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 
 \begingroup
 \small
-\begin{thebibliography}{HJK22}
+\begin{thebibliography}{DvP18}
 \bibitem[BPP22]{BPP}
 M. Bonamy, T. Perrett and L. Postle,
 \doi{10.1016/j.jctb.2022.01.009}{Colouring graphs with sparse neighbourhoods: Bounds and applications},
@@ -1074,10 +1741,37 @@ M. Delcourt and L. Postle,
 \doi{10.1016/j.endm.2017.06.058}{On the list coloring version of Reed's conjecture},
 \emph{Electron. Notes Discrete Math.} \textbf{61} (2017), 343--349.
 
+\bibitem[DvP18]{DvoP}
+Z. Dvo\v{r}\'ak and L. Postle,
+\doi{10.1016/j.jctb.2017.09.001}{Correspondence coloring and its application to list-coloring planar graphs without cycles of lengths 4 to 8},
+\emph{J. Combin. Theory Ser. B} \textbf{129} (2018), 38--54.
+
+\bibitem[EK14]{EK}
+K. Edwards and A. D. King,
+\doi{10.37236/2666}{A superlocal version of Reed's conjecture},
+\emph{Electron. J. Combin.} \textbf{21} (2014), no.~4, Paper~4.48.
+\arxiv{1208.5188} (2012).
+
+\bibitem[ERT80]{ERT}
+P. Erd\H{o}s, A. L. Rubin and H. Taylor,
+Choosability in graphs,
+\emph{Congr. Numer.} \textbf{26} (1980), 125--157.
+
 \bibitem[HJK22]{HJK}
 E. Hurley, R. de Joannis de Verclos and R. J. Kang,
 \doi{10.19086/aic.2022.7}{An improved procedure for colouring graphs of bounded local density},
 \emph{Adv. Comb.} (2022), Paper No.~7, 33~pp. \arxiv{2007.07874}.
+
+\bibitem[Kah00]{Kahn}
+J. Kahn,
+\doi{10.1002/1098-2418(200009)17:2<117::AID-RSA3>3.0.CO;2-9}{Asymptotics of the list-chromatic index for multigraphs},
+\emph{Random Structures Algorithms} \textbf{17} (2000), no.~2, 117--156.
+
+\bibitem[KP20]{KP}
+T. Kelly and L. Postle,
+\doi{10.1016/j.jctb.2019.08.001}{A local epsilon version of Reed's conjecture},
+\emph{J. Combin. Theory Ser. B} \textbf{141} (2020), 181--222.
+\arxiv{1911.02672}.
 
 \bibitem[Kin11]{King}
 A. D. King,
@@ -1094,6 +1788,12 @@ M. Molloy and B. Reed,
 \doi{10.1007/978-3-642-04016-0}{\emph{Graph Colouring and the Probabilistic Method}},
 Algorithms and Combinatorics, vol.~23, Springer, Berlin, 2002.
 
+\bibitem[NRW15]{NRW}
+J. A. Noel, B. A. Reed and H. Wu,
+\doi{10.1016/j.jctb.2014.12.002}{A proof of a conjecture of Ohba},
+\emph{J. Combin. Theory Ser. B} \textbf{112} (2015), 248--276.
+\arxiv{1211.1999}.
+
 \bibitem[Rab07]{Rabern}
 L. Rabern, \emph{Coloring and The Lonely Graph}, preprint (2007),
 \arxiv{0707.1069}.
@@ -1105,7 +1805,7 @@ B. Reed,
 
 \bibitem[Uya26]{Uyar}
 A. Uyar, \doi{10.5281/zenodo.24852161}{\emph{A universal Reed colouring coefficient of $41/250$: Weighted list pairing, Hermite offer bounds, and six-vertex flag certificates}},
-preprint (2026). \href{https://aliuyar.dev/math/reeds-conjecture-epsilon-0164/}{Author’s webpage}.
+preprint (2026). \href{https://aliuyar.dev/math/reeds-conjecture-epsilon-0164/}{Author's webpage}.
 \end{thebibliography}
 \endgroup
 \end{document}

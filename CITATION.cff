@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
-message: "Please cite the preprint using the information below."
-title: "Reed's colouring conjecture up to a sublinear error"
+message: "Please cite the accompanying preprint."
+title: "Reed's colouring conjecture up to a square-root error: local and list bounds"
 authors:
   - family-names: "Wu"
     given-names: "Peiwei"
@@ -9,26 +9,44 @@ authors:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-12"
 repository-code: "https://github.com/zxcipo753/asymptotic-reed-conjecture-half"
 license: "MIT"
+abstract: >-
+  For a finite simple graph put D = Δ + 1, W = ω, g = D − W and K₀ = ⌈(D + W)/2⌉.
+  We prove χ ≤ K₀ + O(√g log(2g)) for positive gaps, uniformly in the order, and a local bound
+  with error O(√D (log(2D))^(3/2)) above the maximum of the vertex midpoints.
+  Counting paths of different lengths backwards gives maximum partial list colourings
+  with few holes in every neighbourhood. Separated reserves, small colour components,
+  limited list variation and covers of edges by small vertex sets yield full list colourings.
+  In general the list chromatic number is at most K₀ + O(√D log(2D) + log(2 + |V|)).
+  A 17-vertex correspondence assignment obstructs the backward clique argument.
+  Short-cycle consistency suffices for its partial colouring conclusion.
+  We prove exact rounding for each fixed gap at large degree and a saving of ⌊cg⌋ for every
+  fixed 0 ≤ c < 1/2 at sufficiently large D, uniformly in W.
 keywords:
   - "graph colouring"
   - "Reed's conjecture"
+  - "local clique number"
+  - "list colouring"
+  - "correspondence colouring"
   - "chromatic number"
-  - "clique number"
   - "maximum degree"
-  - "probabilistic method"
   - "Lovász local lemma"
 preferred-citation:
   type: "unpublished"
-  title: "Reed's colouring conjecture up to a sublinear error"
+  title: "Reed's colouring conjecture up to a square-root error: local and list bounds"
   authors:
     - family-names: "Wu"
       given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
     - family-names: "Peng"
       given-names: "Qian"
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
+  version: "2.0.0"
+  date-released: "2026-12-12"
   notes: "Preprint"
   url: "https://github.com/zxcipo753/asymptotic-reed-conjecture-half"

@@ -1,5 +1,5 @@
 {
-  "title": "Reed's colouring conjecture up to a sublinear error",
+  "title": "Reed's colouring conjecture up to a square-root error: local and list bounds",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -12,8 +12,8 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>Let G be a finite simple graph of maximum degree Δ and clique number ω. Put D = Δ + 1 and g = D − ω. We prove that χ(G) ≤ ⌈(D + ω)/2⌉ + 2B(D), where B(x) = 128⌈log₂ x⌉⌈x<sup>3/4</sup>⌉. The error is sublinear in D, uniformly in the order and clique number. For g ≥ 1 one can replace B(D) by B(min{D, 100g}), giving an error of order at most g<sup>3/4</sup> log(2g).</p><p>For each fixed gap the rounded midpoint bound holds for sufficiently large D. Consequently, for each fixed 0 ≤ c &lt; 1/2, the inequality χ(G) ≤ ⌈(1 − c)D + cω⌉ holds for all sufficiently large D with a single threshold for every clique number.</p><p>The proof moves uncoloured vertices along paths in a maximum partial colouring. For a fixed endpoint and suffix of colours, representatives of distinct preceding colours form a clique. Counting these choices backwards bounds the probability of each endpoint. A forest count controls conflicts among simultaneous shifts, allowing the uncoloured vertices to be dispersed across neighbourhoods.</p>",
-  "version": "1.0.0",
+  "description": "<p>Let D and W be integer upper bounds on Δ(G) + 1 and ω(G), with 1 ≤ W ≤ D. Put g = D − W, K₀ = ⌈(D + W)/2⌉ and b(x) = 2<sup>16</sup>⌈log₂ x⌉⌈√x⌉. We prove χ(G) ≤ min{D, K₀ + 2b(D)}. For g ≥ 1, stable-set deletion reduces the error to 2b(min{D, 100g}), of order O(√g log(2g)) independently of the order and clique number.</p><p>For D ≥ 2 let ωᵥ be the largest order of a clique containing v, kᵥ = ⌈(d(v) + 1 + ωᵥ)/2⌉ and B = 2<sup>18</sup>⌈√(D⌈log₂ D⌉<sup>3</sup>)⌉. Lists of size at least min{d(v) + 1, kᵥ + B} admit a maximum partial colouring with fewer than B uncoloured vertices in every open neighbourhood. Hence χ(G) ≤ min{D, maxᵥ kᵥ + 2B}. The proof counts paths of different lengths together in a backward tree. Preceding colours and starting holes compete for places in a clique. Weighted path counts and a random bipartition control simultaneous shifts when the number of forward choices varies.</p><p>Writing b = b(D), lists of size K₀ + b admit a maximum partial colouring with fewer than b holes in each neighbourhood. Lists of size K₀ + 9b admit a distribution of partial colourings missing each vertex with probability at most 2 exp(−b/2). Separated reserves give full colourings, as do lists of size K₀ + 9b when every colour-occurrence component has at most 2<sup>b/4</sup> vertices. Thus the list chromatic number is at most K₀ + O(√D log(2D) + log(2 + |V(G)|)), with sublinear error for graphs of order 2<sup>o(D)</sup>.</p><p>Lists of size K₀ + 2b + a + t suffice if at most a neighbours of each vertex introduce more than t new entries. If sets of at most 2<sup>b/4</sup> vertices cover every edge with at most r sets through each vertex, the list chromatic number is at most min{D, K₀ + b + ⌈2rD(8b/D)<sup>1/r</sup>⌉}. For a given assignment one can cover each colour-occurrence graph separately.</p><p>A 17-vertex correspondence assignment obstructs the backward clique argument. For K₀ + b &lt; D and T = ⌈(W + b)⌈log₂ D⌉/b⌉, perfect matchings consistent around all cycles of length at most 4T + 1 yield the partial correspondence bound after restriction to lists of size at least K₀ + b.</p><p>For every fixed gap, a completion argument for large cliques gives χ(G) ≤ K₀ for sufficiently large D. Consequently, for every fixed 0 ≤ c &lt; 1/2, a single degree threshold suffices for χ(G) ≤ D − ⌊c(D − W)⌋ for all W.</p>",
+  "version": "2.0.0",
   "publication_date": "2026-12-12",
   "license": "MIT",
   "access_right": "open",
@@ -21,10 +21,11 @@
   "keywords": [
     "graph colouring",
     "Reed's conjecture",
+    "local clique number",
+    "list colouring",
+    "correspondence colouring",
     "chromatic number",
-    "clique number",
     "maximum degree",
-    "probabilistic method",
     "Lovász local lemma"
   ]
 }
